@@ -1190,7 +1190,7 @@ class ToolTests(unittest.TestCase):
         self.assertEqual((result["errors"], result["warnings"]), ([], []))
 
     def test_native_chart_reference_converts_both_variants(self):
-        converter = next((path for name in ("能上台的PPT", "ppt-shangtai")
+        converter = next((path for name in ("能上台的PPT", "say-ppt", "ppt-shangtai")
                           if (path := SCRIPTS.parents[1] / name / "scripts/html2pptx.py").is_file()), None)
         if converter is None:
             self.skipTest("同级目录没有出稿转换脚本，已独立运行原生图表的静态校验")

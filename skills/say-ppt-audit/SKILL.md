@@ -1,5 +1,5 @@
 ---
-name: ppt-number-audit
+name: say-ppt-audit
 description: 给 PPTX 逐页做「数字体检」，到用户给的原始材料找出处并标红黄绿。用户要核对 PPT 数字、在 PPT 交付前做数字复核，或要证明换模板前后文字和数字一致时用。
 ---
 
