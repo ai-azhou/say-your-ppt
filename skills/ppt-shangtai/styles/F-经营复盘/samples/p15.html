@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p15</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.stack { left: 0; right: 0; top: var(--f-ct); bottom: calc(var(--f-area-h) - 944.64px + var(--row-basis)); display: flex; flex-direction: column; }
+.stack .c-why { position: static; }
+
+.main { flex: 0 1 475.2px; min-height: 0; position: relative; }
+.ov { display: grid; grid-template-columns: var(--f-text-x) minmax(0, 1fr); border-top: 2px solid var(--c-rule); padding-top: 34.6px; }
+.ov-text { font-size: var(--s-agenda); line-height: var(--lh-body); color: var(--c-text-1); }
+</style>
+</head>
+<body>
+<!-- 概述：标题下口径行，正文栏一段话（20，比正文大一号），上面一根 Ink 线；原因行位置写「要点」。 -->
+<main class="slide" data-page="p15">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <div class="c-chapter t-chrome" data-el="frame-chapter" data-field="frame" data-role="footnote" data-part="chapter">结果</div>
+    <i class="c-pagerule is-head" data-part="rule"></i><i class="c-pagerule is-foot" data-part="rule"></i>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：增长看板、实验平台记录，2026 年 1–11 月</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">15</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">次月留存从 31% 提到 42%，最重要的是新手引导改版</h1></header>
+    <section class="c-body" data-area="body">
+      <p class="c-basis" data-el="bs" data-field="text" data-role="label" data-part="basis">对比口径：去年<span class="c-basis__rest">　·　数据期：2026 年 1–11 月</span></p>
+      <div class="stack">
+        <div class="main">
+          <div class="ov" data-el="d1" data-fact="F01 F02 F05"><span class="t-tag" data-field="fixed" data-role="label">说明</span><p class="ov-text" data-field="text" data-role="body">这一年上线 18 个实验，其中 11 个有效。6 月新手引导从 7 步改成 3 步，次月留存从去年的 31% 提到 42%。</p></div>
+        </div>
+        <div class="c-why" data-el="tk"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">要点</span></div><p class="c-why__text" data-field="text" data-role="body" data-part="text"><span class="c-why__lead">新手引导改版是这一年最重要的一件事</span></p></div>
+        <div class="c-why" data-el="x1" data-show="handout"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">说明</span></div><p class="c-why__text is-dim" data-field="text" data-role="body" data-part="text">先交代结果和过程，再用月度数据说明 6 月的变化，并列出明年的计划。</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

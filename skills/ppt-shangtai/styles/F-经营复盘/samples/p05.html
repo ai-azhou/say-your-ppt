@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p05</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.stack { left: 0; right: 0; top: var(--f-ct); bottom: calc(var(--f-area-h) - 944.64px + var(--row-basis)); display: flex; flex-direction: column; }
+.main { position: relative; flex: 0 1 475.2px; min-height: 0; }
+.stack .c-why { position: static; }
+.hero { position: absolute; left: 0; top: 0; width: 676.8px; }
+.score { --f-score-cols: 302.4px 194.4px 180px minmax(0, 1fr); left: 734.4px; width: 1041.6px; }
+.blk { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<!-- 数字：标题下口径行；左边主角「从多少到多少」，右边记分卡（指标 / 数 / 对比数 / 说明），正在讲的那一行左边蓝条、新数蓝；下面原因行。 -->
+<main class="slide" data-page="p05">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <div class="c-chapter t-chrome" data-el="frame-chapter" data-field="frame" data-role="footnote" data-part="chapter">结果</div>
+    <i class="c-pagerule is-head" data-part="rule"></i><i class="c-pagerule is-foot" data-part="rule"></i>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：增长看板，2026 年 1–11 月</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">05</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">次月留存从 31% 提到 42%</h1></header>
+    <section class="c-body" data-area="body">
+      <p class="c-basis" data-el="bs" data-field="text" data-role="label" data-part="basis">对比口径：去年<span class="c-basis__rest">　·　数据期：2026 年 1–11 月</span></p>
+      <div class="stack">
+        <div class="main">
+          <div class="c-score c-score__row is-head score" data-el="n1.head" style="top: 0;"><span class="c-score__head" data-field="fixed" data-role="label">指标</span><span class="c-score__head is-num"></span><span class="c-score__head is-num" data-ref="n1.compare.label" data-role="label">去年</span><span class="c-score__head is-note" data-field="fixed" data-role="label">说明</span></div>
+          <div class="blk" data-el="n1" data-fact="F01">
+            <div class="c-hero hero"><p class="c-hero__name" data-field="label" data-role="label" data-part="name">次月留存</p><p class="c-hero__line" data-part="line"><span class="c-hero__old" data-field="compare.value" data-role="number">31%</span><span class="c-hero__arrow" data-field="mark" data-role="number">→</span><span class="c-hero__new" data-field="value" data-role="number-hero">42%</span></p><p class="c-hero__caption" data-field="compare.label" data-role="label" data-part="caption">去年</p></div>
+            <div class="c-score c-score__row is-focus score" style="top: var(--f-row-h);"><i class="c-score__bar" data-part="bar"></i><span class="c-score__cell is-name" data-field="label" data-role="body">次月留存</span><span class="c-score__cell is-num t-hero" data-field="value" data-role="body">42%</span><span class="c-score__cell is-num" data-field="compare.value" data-role="body">31%</span><span class="c-score__cell is-note" data-field="sub" data-role="body">去年 31%</span></div>
+          </div>
+          <div class="c-score c-score__row is-band score" data-el="n2" data-fact="F02" style="top: calc(2 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="label" data-role="body">上线实验</span><span class="c-score__cell is-num t-b" data-field="value" data-role="body">18</span><span class="c-score__cell is-num is-missing" data-field="mark" data-role="body">—</span><span class="c-score__cell is-note" data-field="sub" data-role="body">其中 11 个有效</span></div>
+          <div class="c-score c-score__row is-last score" data-el="n3" data-fact="F03" style="top: calc(3 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="label" data-role="body">新增付费用户</span><span class="c-score__cell is-num t-b" data-field="value" data-role="body">3.2 万</span><span class="c-score__cell is-num is-missing" data-field="mark" data-role="body">—</span><span class="c-score__cell is-note" data-field="sub" data-role="body">全年累计</span></div>
+        </div>
+        <div class="c-why" data-el="why1"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">原因</span><span class="c-why__evidence"><span data-field="fixed" data-role="footnote">依据：</span><span data-field="evidence" data-role="footnote">实验平台记录</span></span></div><p class="c-why__text" data-field="text" data-role="body" data-part="text"><span class="c-why__lead">新手引导三步版</span> · 6 月 · <span class="t-good">● 有效</span> · 次月留存</p></div>
+        <div class="c-why" data-el="x1" data-show="handout"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">说明</span></div><p class="c-why__text is-dim" data-field="text" data-role="body" data-part="text">42% 是次月留存。3.2 万是全年累计新增付费用户。</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chart size fallback</title>
+<style>
+  body { margin: 0; }
+  .slide { position: relative; width: 1920px; height: 1080px; background: #fff; font: 44px/1.2 sans-serif; color: #141414; }
+  [data-area="body"] { position: absolute; inset: 120px; }
+  .preview { position: absolute; inset: 30px 120px 90px; display: flex; align-items: flex-end; justify-content: space-evenly; border-bottom: 2px solid #141414; }
+  .bar { width: 19%; position: relative; background: #234e8b; text-align: center; color: #fff; padding-top: 12px; }
+  .bar span { position: absolute; bottom: -64px; left: 0; right: 0; color: #141414; }
+</style>
+</head>
+<body>
+<main class="slide" data-page="p01">
+  <section data-layer="content">
+    <div data-area="body">
+      <div data-el="trend" data-native="chart" style="position:absolute; inset:0;">
+        <div class="preview">
+          <div class="bar" style="height:50%;">5<span>Q1</span></div>
+          <div class="bar" style="height:80%;">8<span>Q2</span></div>
+        </div>
+        <script type="application/json">
+          {"kind":"column","categories":["Q1","Q2"],"series":[{"name":"Total","values":[5,8]}]}
+        </script>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

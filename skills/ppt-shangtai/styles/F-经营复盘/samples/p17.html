@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p17</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.stack { left: 0; right: 0; top: var(--f-ct); bottom: calc(var(--f-area-h) - 944.64px + var(--row-basis)); display: flex; flex-direction: column; }
+.stack .c-why { position: static; }
+
+.main { position: relative; flex: 0 1 475.2px; min-height: 0; }
+.hero { position: absolute; left: 0; top: 0; width: 676.8px; }
+.score { --f-score-cols: 302.4px 194.4px 220px minmax(0, 1fr); left: 734.4px; width: 1041.6px; }
+.blk { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<!-- 因果：左边主角（5 月 → 6 月），右边记分卡列中间那一步（首日完成率），下面原因行写原因和依据。这套的原因行本来就是因果的位置。 -->
+<main class="slide" data-page="p17">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <div class="c-chapter t-chrome" data-el="frame-chapter" data-field="frame" data-role="footnote" data-part="chapter">数据</div>
+    <i class="c-pagerule is-head" data-part="rule"></i><i class="c-pagerule is-foot" data-part="rule"></i>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：新手引导看板、增长看板，2026 年 1–11 月</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">17</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">6 月新手引导改版后，留存明显抬升</h1></header>
+    <section class="c-body" data-area="body">
+      <p class="c-basis" data-el="bs" data-field="text" data-role="label" data-part="basis">对比口径：5 月、改版前<span class="c-basis__rest">　·　数据期：2026 年 1–11 月，改版前后各取 4 周</span></p>
+      <div class="stack">
+        <div class="main">
+          <div class="c-score c-score__row is-head score" data-el="n2.head" style="top: 0;"><span class="c-score__head" data-field="fixed" data-role="label">指标</span><span class="c-score__head is-num"></span><span class="c-score__head is-num"></span><span class="c-score__head is-note" data-field="fixed" data-role="label">说明</span></div>
+          <div class="blk" data-el="n2" data-fact="F01">
+            <div class="c-hero hero"><p class="c-hero__name" data-field="label" data-role="label" data-part="name">6 月次月留存</p><p class="c-hero__line" data-part="line"><span class="c-hero__old" data-field="compare.value" data-role="number">33%</span><span class="c-hero__arrow" data-field="mark" data-role="number">→</span><span class="c-hero__new" data-field="value" data-role="number-hero">38%</span></p><p class="c-hero__caption" data-field="compare.label" data-role="label" data-part="caption">5 月</p></div>
+            <div class="c-score c-score__row is-focus score" style="top: var(--f-row-h);"><i class="c-score__bar" data-part="bar"></i><span class="c-score__cell is-name" data-field="label" data-role="body">6 月次月留存</span><span class="c-score__cell is-num t-hero" data-field="value" data-role="body">38%</span><span class="c-score__cell is-num"><span data-field="compare.label" data-role="body">5 月 </span><span data-field="compare.value" data-role="body">33%</span></span><span class="c-score__cell is-note" data-field="sub" data-role="body">改版上线的月份</span></div>
+          </div>
+          <div class="c-score c-score__row is-band is-last score" data-el="n1" data-fact="F09" style="top: calc(2 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="label" data-role="body">首日完成率</span><span class="c-score__cell is-num t-b" data-field="value" data-role="body">71%</span><span class="c-score__cell is-num"><span data-field="compare.label" data-role="body">改版前 </span><span data-field="compare.value" data-role="body">46%</span></span><span class="c-score__cell is-note" data-field="sub" data-role="body">各取 4 周</span></div>
+        </div>
+        <div class="c-why" data-el="why1"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">原因</span><span class="c-why__evidence"><span data-field="fixed" data-role="footnote">依据：</span><span data-field="evidence" data-role="footnote">新手引导看板</span></span></div><p class="c-why__text" data-field="text" data-role="body" data-part="text"><span class="c-why__lead">新手引导从 7 步改成 3 步</span> · 6 月上线</p></div>
+        <div class="c-why" data-el="x1" data-show="handout"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">说明</span></div><p class="c-why__text is-dim" data-field="text" data-role="body" data-part="text">次月留存从 5 月的 33% 到 6 月的 38%，到 11 月为 42%。</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

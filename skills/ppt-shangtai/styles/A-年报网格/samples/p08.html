@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p08 图表 · 年报网格</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+</head>
+<body>
+<main class="slide" data-page="p08">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-page-frame">
+      <div class="c-page-frame__rule" data-part="rule"></div>
+      <div class="c-page-frame__no" data-part="chapter-no" data-el="hd-no" data-field="frame" data-role="footnote">03</div>
+      <div class="c-page-frame__chapter" data-part="chapter" data-el="hd-chapter" data-field="frame" data-role="footnote">数据</div>
+      <div class="c-page-frame__team" data-part="team" data-el="hd-team" data-field="frame" data-role="footnote">用户增长组</div>
+      <div class="c-page-frame__pno" data-part="page-no" data-el="pno" data-field="frame" data-auto="page-no" data-role="footnote">08</div>
+    </div>
+    <div class="c-source" data-area="footer">
+      <div class="c-source__text" data-part="source" data-el="source" data-field="source" data-role="footnote">数据：增长看板，2026 年 1–11 月</div>
+    </div>
+  </div>
+  <div data-layer="content">
+    <div class="l-title" data-area="title">
+      <div class="c-title" data-part="title" data-el="title" data-field="title" data-role="title">6 月新手引导改版后，留存明显抬升</div>
+    </div>
+    <div class="l-body c-chart" data-area="body">
+      <div class="c-chart__label" data-el="c1.label" data-part="label" data-role="label" style="left:0; top:0; width:calc(8 * var(--step) - var(--grid-gutter));"><span data-field="label">1–11 月次月留存</span><span data-field="mark">（</span><span data-field="unit">%</span><span data-field="mark">）</span></div>
+      <div class="c-chart__plot" data-el="c1" data-part="plot" data-fact="F01" data-native="chart" style="left:0; right:0; top:64.8px; bottom:0;">
+        <script type="application/json">{"kind": "column", "label": "1–11 月次月留存", "unit": "%", "categories": ["1 月", "2 月", "3 月", "4 月", "5 月", "6 月", "7 月", "8 月", "9 月", "10 月", "11 月"], "series": [{"name": "次月留存", "values": [31, 30, 32, 33, 33, 38, 40, 41, 41, 42, 42]}], "highlight": [5], "note": "6 月是改版上线的月份"}</script>
+        <div class="c-chart__bars">
+          <div class="c-chart__slot"><div class="c-chart__val">31</div><div class="c-chart__bar" style="height:55.36%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">30</div><div class="c-chart__bar" style="height:53.57%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">32</div><div class="c-chart__bar" style="height:57.14%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">33</div><div class="c-chart__bar" style="height:58.93%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">33</div><div class="c-chart__bar" style="height:58.93%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val is-key">38</div><div class="c-chart__bar is-key" style="height:67.86%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">40</div><div class="c-chart__bar" style="height:71.43%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">41</div><div class="c-chart__bar" style="height:73.21%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">41</div><div class="c-chart__bar" style="height:73.21%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">42</div><div class="c-chart__bar" style="height:75.00%;"></div></div>
+          <div class="c-chart__slot"><div class="c-chart__val">42</div><div class="c-chart__bar" style="height:75.00%;"></div></div>
+        </div>
+        <div class="c-chart__axis"></div>
+        <div class="c-chart__cats">
+          <div class="c-chart__cat">1 月</div>
+          <div class="c-chart__cat">2 月</div>
+          <div class="c-chart__cat">3 月</div>
+          <div class="c-chart__cat">4 月</div>
+          <div class="c-chart__cat">5 月</div>
+          <div class="c-chart__cat">6 月</div>
+          <div class="c-chart__cat">7 月</div>
+          <div class="c-chart__cat">8 月</div>
+          <div class="c-chart__cat">9 月</div>
+          <div class="c-chart__cat">10 月</div>
+          <div class="c-chart__cat">11 月</div>
+        </div>
+      </div>
+      <div class="c-chart__note" data-el="c1.note" data-part="note" data-field="note" data-role="caption" data-keep-lines style="left:calc(1.53 * var(--step)); width:calc(4 * var(--step) - var(--grid-gutter)); top:79.2px;"><span class="c-chart__note-key">6 月</span><br>是改版上线的月份</div>
+    </div>
+    <div class="c-handout-note" data-part="text" data-el="x1" data-field="text" data-role="body" data-show="handout">次月留存从 5 月的 33% 到 6 月的 38%，到 11 月为 42%。</div>
+  </div>
+</main>
+</body>
+</html>

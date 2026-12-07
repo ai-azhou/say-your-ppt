@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p18</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.stack { left: 0; right: 0; top: var(--f-ct); bottom: calc(var(--f-area-h) - 944.64px + var(--row-basis)); display: flex; flex-direction: column; }
+.stack .c-why { position: static; }
+
+.main { position: relative; flex: 0 1 475.2px; min-height: 0; }
+.hero { left: 0; top: 0; width: 676.8px; }
+.how { --f-score-cols: minmax(0, 1fr); left: 734.4px; width: 1041.6px; }
+</style>
+</head>
+<body>
+<!-- 结果配做法：左边主角（去年 → 今年的数），右边「主要靠」几件做法，线 + 字拼的单栏表，一件一行、隔行浅灰。 -->
+<main class="slide" data-page="p18">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <div class="c-chapter t-chrome" data-el="frame-chapter" data-field="frame" data-role="footnote" data-part="chapter">结果</div>
+    <i class="c-pagerule is-head" data-part="rule"></i><i class="c-pagerule is-foot" data-part="rule"></i>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：增长看板，2026 年 1–11 月</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">18</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">次月留存从 31% 提到 42%，主要靠三件事</h1></header>
+    <section class="c-body" data-area="body">
+      <p class="c-basis" data-el="bs" data-field="text" data-role="label" data-part="basis">对比口径：去年<span class="c-basis__rest">　·　数据期：2026 年 1–11 月</span></p>
+      <div class="stack">
+        <div class="main">
+          <div class="c-hero hero" style="position:absolute" data-el="n1" data-fact="F01"><p class="c-hero__name" data-field="label" data-role="label" data-part="name">次月留存</p><p class="c-hero__line" data-part="line"><span class="c-hero__old" data-field="compare.value" data-role="number">31%</span><span class="c-hero__arrow" data-field="mark" data-role="number">→</span><span class="c-hero__new" data-field="value" data-role="number-hero">42%</span></p><p class="c-hero__caption" data-field="compare.label" data-role="label" data-part="caption">去年</p></div>
+          <div class="how-wrap" data-el="m1" data-fact="F04 F05 F07">
+            <div class="c-score c-score__row is-head how" style="top: 0;"><span class="c-score__head" data-field="label" data-role="label">主要靠</span></div>
+            <div class="c-score c-score__row how" style="top: calc(1 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="items.0.text" data-role="body">修好注册流程里 7 处断点</span></div>
+            <div class="c-score c-score__row how is-band" style="top: calc(2 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="items.1.text" data-role="body">新手引导从 7 步改成 3 步</span></div>
+            <div class="c-score c-score__row how is-last" style="top: calc(3 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="items.2.text" data-role="body">老带新活动跑通</span></div>
+          </div>
+        </div>
+        <div class="c-why" data-el="x1" data-show="handout"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">说明</span></div><p class="c-why__text is-dim" data-field="text" data-role="body" data-part="text">42% 是次月留存，口径是去年同期。</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

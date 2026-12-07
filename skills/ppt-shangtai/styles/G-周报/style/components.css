@@ -1,0 +1,189 @@
+/* 周报 G · 组件
+   颜色、字体、字号一律用 tokens.css 的变量；只有这一套才用到的尺寸写成下面的组件变量。
+   一页只写一份 HTML，两个版本都要过字号下限：发给领导版的签子、小标、等宽元信息，
+   这里一律 max(发给领导版字号, 上台版标签下限 14 磅)；正文类 14–16 磅的字 max(发给领导版字号, 上台版正文下限 18 磅)。
+   字的竖直位置：字号 ≤ 72px 的字行高 1.2；数字类行高 1，字顶在框顶下 0.136em。 */
+
+:root {
+  --step: calc(var(--grid-col) + var(--grid-gutter));
+  --body-w: calc(var(--page-w) - var(--m-left) - var(--m-right));
+  --body-bottom: calc(var(--row-footer) - var(--grid-gutter));
+  --list-right: calc(10.5 * 144px - var(--m-left));    /* 清单行收在 10.5 英寸（相对内容区左边） */
+  --list-x: calc(1.5 * 144px - var(--m-left));          /* 清单行事项的左边 1.5 英寸 */
+  --next-x: calc(1.75 * 144px - var(--m-left));         /* 「下周重点」行事项的左边 1.75 英寸 */
+  --bar-w: 6.5px;                                       /* 状态条、色线、引语竖线 0.045 英寸 */
+  --lh-line: 1.2;
+  --s-tag: max(var(--s-label), var(--s-label-min-stage));          /* 签子、小标、等宽元信息：12 → 14 磅 */
+  --s-small-body: max(var(--s-body), var(--s-body-min-stage));     /* 正文类小字：16 → 18 磅 */
+}
+
+/* ——————————————————————— 共用文字样式 ——————————————————————— */
+.t-kicker { font-family: var(--f-label); font-weight: 700; font-size: var(--s-tag); line-height: var(--lh-line); letter-spacing: 0.04em; color: var(--c-accent); white-space: nowrap; }
+.t-kicker .t-mono { font-family: var(--f-meta); letter-spacing: 0; }
+.t-meta { font-family: var(--f-meta); font-weight: 400; font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-3); white-space: nowrap; }
+.t-key { color: var(--c-accent); }
+.t-mark { font-weight: inherit; }
+
+/* ——————————————————————— 版面 ——————————————————————— */
+.l-title { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-title); }
+.l-body { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-content-top); bottom: calc(var(--page-h) - var(--body-bottom)); }
+.l-body > * { position: absolute; }
+
+/* ——————————————————————— page-frame：小标（章名）、页码「n / 总页数」 ——————————————————————— */
+.c-page-frame__kicker { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-kicker); }
+.c-page-frame__pno { position: absolute; right: var(--m-right); width: 200px; top: var(--row-footer); font-family: var(--f-meta); font-size: var(--s-footnote);
+  line-height: var(--lh-line); color: var(--c-text-3); white-space: nowrap; text-align: right; }
+.c-page-frame__team { position: absolute; left: var(--m-left); top: calc(var(--row-cover-head) + 12px); display: flex; align-items: baseline; gap: 16px; white-space: nowrap; }
+.c-page-frame__square { font-family: var(--f-body); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-accent); }
+.c-page-frame__teamname { font-family: var(--f-label); font-weight: 700; font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-1); }
+
+/* ——————————————————————— source：页脚左边出处 ——————————————————————— */
+.c-source { position: absolute; left: var(--m-left); top: var(--row-footer); width: calc(var(--body-w) - 230px); }
+.c-source__text { font-family: var(--f-body); font-size: var(--s-footnote); line-height: var(--lh-line); color: var(--c-text-3); }
+
+/* ——————————————————————— handout-note：发给领导版补的那句（data-show="handout"） ———————————————————————
+   页脚上面一行，上面一根发丝线；清单类页面收在 10.5 英寸。放在正文流的最后，出现时正文往上让。 */
+.c-handout-note { padding-top: 17px; border-top: var(--w-hair) solid var(--c-hair);
+  font-family: var(--f-body); font-size: var(--s-body-min); line-height: var(--lh-line); color: var(--c-text-2); }
+
+/* ——————————————————————— title：大标题写结论，30 磅粗，字距 -2%，最多两行 ——————————————————————— */
+.c-title { font-family: var(--f-title); font-weight: 700; font-size: var(--s-title); line-height: var(--lh-line); letter-spacing: -0.02em; color: var(--c-text-1); }
+
+/* ——————————————————————— chip：等宽日期签（直角细线框、白底） ——————————————————————— */
+.c-chip { display: flex; align-items: center; justify-content: center; height: 57.6px; padding: 0 28.8px; border: var(--w-hair) solid var(--c-hair);
+  background-color: var(--c-bg); font-family: var(--f-meta); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-2); white-space: nowrap; }
+.c-chip--soft { background-color: var(--c-bg-alt); height: 51.8px; }
+
+/* ——————————————————————— headline：封面、章节、结论大字、引语页的字块（小标 + 结论大标题 + 一句摘要） ——————————————————————— */
+.c-headline { display: flex; flex-direction: column; }
+.c-method { display: flex; flex-direction: column; }
+.c-display { font-family: var(--f-title); font-weight: 700; font-size: var(--s-display); line-height: var(--lh-display); letter-spacing: -0.025em; color: var(--c-text-1); }
+.c-display--statement { font-size: var(--s-statement); line-height: var(--lh-statement); }
+.c-lede { font-family: var(--f-body); font-size: var(--s-small-body); line-height: var(--lh-line); color: var(--c-text-2); }
+
+/* ——————————————————————— cell：指标格子 ———————————————————————
+   直角细线框，左边一条状态条（绿有起色、蓝只报数、黄要注意、红变差），上面标签，中间大数字，下面浅底小签。 */
+.c-cell { border: var(--w-hair) solid var(--c-hair); background-color: var(--c-bg); }
+.c-cell__bar { position: absolute; left: 0; top: 0; bottom: 0; width: var(--bar-w); background-color: var(--c-accent); }
+.c-cell--good .c-cell__bar { background-color: var(--c-good); }
+.c-cell--warn .c-cell__bar { background-color: var(--c-warn); }
+.c-cell--bad .c-cell__bar { background-color: var(--c-bad); }
+.c-cell__body { position: absolute; left: 43.2px; right: 28.8px; top: 50.4px; display: flex; flex-direction: column; }
+.c-cell__body > .c-tag { align-self: flex-start; }
+.c-cell__label { font-family: var(--f-label); font-weight: 700; font-size: max(var(--s-label) * 14 / 12, var(--s-label-min-stage)); line-height: var(--lh-line);
+  letter-spacing: 0.03em; color: var(--c-text-2); }
+.c-cell__value { margin-top: 0; font-family: var(--f-number); font-weight: 700; font-size: var(--s-number-hero); line-height: 1; letter-spacing: -0.028em;
+  color: var(--c-text-1); white-space: nowrap; transform: none; }
+.c-cell__label + .c-cell__value { margin-top: 36.4px; }
+.c-cell__head { display: flex; align-items: baseline; gap: 16px; }          /* 标签一行：左边标签，右边等宽元信息（对比格子写「改版后」） */
+.c-cell__head .c-cell__label { flex: 1 1 0; min-width: 0; }
+.c-cell__meta { flex: 0 0 auto; text-align: right; }
+.c-cell__head + .c-cell__value { margin-top: 36.4px; }
+.c-cell__tag { margin-top: 42px; }
+.c-cell--small .c-cell__body { top: 28px; }
+.c-cell--small .c-cell__value { font-size: var(--s-number); }
+.c-cell--small .c-cell__tag { margin-top: 16px; }
+
+/* ——————————————————————— tag：方角浅底签子（类型签、状态签） ——————————————————————— */
+.c-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 95px; height: 51.8px; padding: 0 20px;
+  font-family: var(--f-label); font-weight: 700; font-size: var(--s-tag); line-height: var(--lh-line); white-space: nowrap;
+  background-color: var(--c-flat-soft); color: var(--c-text-2); }
+.c-tag--sm { height: 43.2px; padding: 0 14px; }
+.c-tag--fix, .c-tag--good { background-color: var(--c-good-soft); color: var(--c-good-ink); }
+.c-tag--feat { background-color: var(--c-accent-soft); color: var(--c-accent-ink); }
+.c-tag--exp, .c-tag--warn { background-color: var(--c-warn-soft); color: var(--c-warn-ink); }
+.c-tag--infra { background-color: var(--c-accent-2-soft); color: var(--c-accent-2-ink); }
+.c-tag--bad { background-color: var(--c-bad-soft); color: var(--c-bad-ink); }
+.c-tag--flat { background-color: var(--c-flat-soft); color: var(--c-text-2); }
+
+/* ——————————————————————— list-row：清单行（招牌） ———————————————————————
+   左边方角浅底签子 · 事项加粗 · （一句说明）· 右边等宽时间；行间 hair 细线；收在 10.5 英寸。 */
+.c-list { display: flex; flex-direction: column; width: var(--list-right); }
+.c-list-row { position: relative; display: grid; grid-template-columns: calc(var(--list-x)) minmax(0, 1fr) 230px; align-items: start;
+  padding: var(--row-pad-t, 28.8px) 0 var(--row-pad-b, 41.7px); border-bottom: var(--w-hair) solid var(--c-hair); }
+.c-list-head { display: grid; grid-template-columns: calc(var(--list-x)) minmax(0, 1fr) 230px; padding-bottom: 10px; border-bottom: var(--w-rule) solid var(--c-rule); }
+.c-list-head > * { font-family: var(--f-meta); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-3); white-space: nowrap; }
+.c-list-head__time { text-align: right; }
+.c-list-row__tag { padding-top: 8.6px; }
+.c-list-row__main { min-width: 0; }
+.c-list-row__title { font-family: var(--f-label); font-weight: 700; font-size: var(--s-list-title); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-list-row__desc { margin-top: 4px; font-family: var(--f-body); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-list-row__time { padding-top: 7.2px; text-align: right; }
+.c-list--dense .c-list-row { --row-pad-t: 10px; --row-pad-b: 22px; }
+.c-list--dense .c-list-row__tag { padding-top: 10px; }
+.c-list--dense .c-list-row__title { font-size: var(--s-small-body); }
+.c-list--dense .c-list-row__desc { margin-top: 8px; }
+
+/* ——————————————————————— next-row：「下周重点」行（目录、明年） ———————————————————————
+   左边等宽编号或季度（蓝、粗），右边事项加粗，可跟一句灰色说明；按基线对齐，行间虚线。 */
+.c-next { display: flex; flex-direction: column; width: var(--list-right); }
+.c-next-row { display: flex; align-items: baseline; min-height: var(--next-row, 144px); padding-top: 28.8px; border-bottom: var(--w-rule) dashed var(--c-rule); }
+.c-next-row__no { flex: 0 0 var(--next-x); font-family: var(--f-meta); font-weight: 700; font-size: calc(var(--s-title) / 1.5); line-height: var(--lh-line); color: var(--c-accent); white-space: nowrap; }
+.c-next-row__title { flex: 0 0 auto; font-family: var(--f-label); font-weight: 700; font-size: var(--s-agenda); line-height: var(--lh-line); color: var(--c-text-1); white-space: nowrap; }
+.c-next-row__desc { flex: 1 1 0; min-width: 0; margin-left: 28.8px; font-family: var(--f-body); font-size: var(--s-small-body); line-height: var(--lh-line); color: var(--c-text-3); }
+.c-next-row__plan { flex: 1 1 0; min-width: 0; font-family: var(--f-label); font-weight: 700; font-size: calc(var(--s-agenda) * 22 / 24); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-next-row__owner { margin-left: 28.8px; }
+.c-next-row.is-past .c-next-row__no, .c-next-row.is-past .c-next-row__title { color: var(--c-text-3); }
+
+/* ——————————————————————— chart-card：细线框里的图名、等宽签、原生柱状图、注释 ——————————————————————— */
+.c-chart-card { border: var(--w-hair) solid var(--c-hair); background-color: var(--c-bg); display: flex; flex-direction: column; padding: 36px 50.4px 52.8px; }
+.c-chart-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 43.2px; }
+.c-chart-card__name { flex: 1 1 0; min-width: 0; font-family: var(--f-label); font-weight: 700; font-size: calc(var(--s-label) * 15 / 12); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-chart-card__plot { position: relative; flex: 1 1 auto; margin: 28.8px -14.4px 0; min-height: 280px; }
+.c-chart-card__note { margin-top: 14px; font-family: var(--f-body); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-chart-card__bars { position: absolute; left: 32.85px; right: 30.8px; top: 8.4px; bottom: 48px; display: flex; align-items: flex-end; }
+.c-chart-card__slot { flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.c-chart-card__bar { width: 69%; background-color: var(--c-accent); }
+.c-chart-card__bars.has-key .c-chart-card__bar { background-color: var(--c-data-6); }
+.c-chart-card__bars.has-key .c-chart-card__bar.is-key { background-color: var(--c-accent); }
+.c-chart-card__val { margin-bottom: 6px; font-family: var(--f-number); font-weight: 700; font-size: var(--s-label); line-height: 1.2; color: var(--c-text-1); }
+.c-chart-card__axis { position: absolute; left: 32.85px; right: 30.8px; bottom: 48px; height: var(--w-hair); background-color: var(--c-hair); }
+.c-chart-card__ref { position: absolute; left: 32.85px; right: 30.8px; height: 0; border-top: 3px dashed var(--c-text-2); }
+.c-chart-card__cats { position: absolute; left: 32.85px; right: 30.8px; bottom: 8px; display: flex; }
+.c-chart-card__cat { flex: 1 1 0; text-align: center; font-family: var(--f-meta); font-size: var(--s-meta); line-height: 1.2; color: var(--c-text-2); }
+
+/* ——————————————————————— quote：左边一条蓝色细竖线，右边引语，下面出处 ——————————————————————— */
+.c-quote { display: grid; grid-template-columns: var(--bar-w) minmax(0, 1fr); column-gap: 15px; }
+.c-quote__bar { background-color: var(--c-accent); }
+.c-quote__text { text-indent: 1em hanging; font-family: var(--f-quote); font-weight: 400; font-size: var(--s-quote); line-height: var(--lh-quote); color: var(--c-text-1); }
+.c-quote__source { grid-column: 2; margin-top: 46px; padding-left: calc(var(--s-quote)); font-family: var(--f-body); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-2); }
+
+/* ——————————————————————— blocker：卡点（待核）——左边一根警黄色线 ——————————————————————— */
+.c-blocker { position: relative; display: flex; flex-direction: column; padding: 11.5px 0 0 43.2px; min-height: 172.8px; }
+.c-blocker__bar { position: absolute; left: 0; top: 0; bottom: 0; width: var(--bar-w); background-color: var(--c-warn); }
+.c-blocker__title { font-family: var(--f-label); font-weight: 700; font-size: var(--s-small-body); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-blocker__why { margin-top: 17px; font-family: var(--f-body); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-2); }
+
+/* ——————————————————————— assume-list：「我替你假设了这些：」加一条条假设，行间细线 ——————————————————————— */
+.c-assume-list { display: flex; flex-direction: column; }
+.c-assume-list__head { padding-bottom: 34.5px; border-bottom: var(--w-rule) solid var(--c-rule); font-family: var(--f-label); font-weight: 700; font-size: var(--s-small-body); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-assume-list__item { padding: 24.5px 0 34.5px; border-bottom: var(--w-hair) solid var(--c-hair); font-family: var(--f-body); font-size: var(--s-small-body); line-height: var(--lh-line); color: var(--c-text-1); }
+
+/* ——————————————————————— picture-card：截图放进和图表一样的细线框 ——————————————————————— */
+.c-picture-card { border: var(--w-hair) solid var(--c-hair); background-color: var(--c-bg); display: flex; flex-direction: column; padding: 36px 50.4px 24px; }
+.c-picture-card__img { flex: 1 1 auto; min-height: 0; margin-top: 16px; }
+.c-picture-card__img img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+
+/* ——————————————————————— fix-row：问题 → 解法（清单行的变体：左问题、右做法，中间一个箭头） ——————————————————————— */
+.c-fix-row { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: baseline; padding: 44px 0 50px; border-bottom: var(--w-hair) solid var(--c-hair); }
+.c-fix-row__problem { font-family: var(--f-body); font-size: var(--s-small-body); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-fix-row__arrow { font-family: var(--f-meta); font-weight: 700; font-size: var(--s-small-body); line-height: var(--lh-line); color: var(--c-text-3); text-align: center; }
+.c-fix-row__fix { font-family: var(--f-label); font-weight: 700; font-size: var(--s-list-title); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-fix-head { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); padding-bottom: 14px; border-bottom: var(--w-rule) solid var(--c-rule); }
+
+/* ——————————————————————— 格子的两个变体：没有状态条的文字格子（并列、因果的原因） ——————————————————————— */
+.c-cell--plain .c-cell__bar { display: none; }
+.c-cell__text { margin-top: 30px; font-family: var(--f-title); font-weight: 700; font-size: calc(var(--s-title) * 0.8); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-cell__evidence { margin-top: 28px; font-family: var(--f-body); font-size: var(--s-tag); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-cell__evidence .t-fixed { font-weight: 700; color: var(--c-text-1); }
+.c-arrow { font-family: var(--f-meta); font-weight: 700; font-size: var(--s-number); line-height: 1; color: var(--c-text-3); text-align: center; white-space: nowrap; }
+
+/* ——————————————————————— summary：概述那一段话（30 磅常规，收在 10.5 英寸，在内容区竖直居中） ——————————————————————— */
+.c-summary { font-family: var(--f-body); font-weight: 400; font-size: var(--s-title); line-height: 1.45; color: var(--c-text-1); }
+
+/* ——————————————————————— method-head：结果配做法里「主要靠」那一行（等宽、灰，下面一根细线） ——————————————————————— */
+.c-method-head { padding-bottom: 14px; border-bottom: var(--w-rule) solid var(--c-rule); }
+.c-list--plain .c-list-row { grid-template-columns: minmax(0, 1fr); --row-pad-t: 26px; --row-pad-b: 30px; }
+
+/* ——————————————————————— 大标题、结论里那一处蓝：放在最后，压过组件自己的字色 ——————————————————————— */
+.t-key { color: var(--c-accent); }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p06</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.stack { left: 0; right: 0; top: var(--f-ct); bottom: calc(var(--f-area-h) - 944.64px + var(--row-basis)); display: flex; flex-direction: column; }
+.main { position: relative; flex: 1 1 0; min-height: 0; }
+.stack .c-why { position: static; }
+.hero { position: absolute; left: 0; top: 0; width: 676.8px; }
+.score { --f-score-cols: 302.4px 331.2px minmax(0, 1fr); left: 734.4px; width: 1041.6px; }
+.blk { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<!-- 对比：口径行；左边主角（改版前 → 改版后），右边对比表（指标 / 两边的名字），主角那一行蓝条、新数蓝，其余新数粗。 -->
+<main class="slide" data-page="p06">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <div class="c-chapter t-chrome" data-el="frame-chapter" data-field="frame" data-role="footnote" data-part="chapter">过程</div>
+    <i class="c-pagerule is-head" data-part="rule"></i><i class="c-pagerule is-foot" data-part="rule"></i>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：新手引导看板，改版前后各取 4 周</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">06</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">新手引导从 7 步改成 3 步</h1></header>
+    <section class="c-body" data-area="body">
+      <p class="c-basis" data-el="bs" data-field="text" data-role="label" data-part="basis">对比口径：改版前<span class="c-basis__rest">　·　数据期：改版前后各取 4 周</span></p>
+      <div class="stack">
+        <div class="main">
+          <div class="c-score c-score__row is-head score" data-el="cmp.head" style="top: 0;"><span class="c-score__head" data-field="fixed" data-role="label">指标</span><span class="c-score__head is-num" data-field="labels.0" data-role="label">改版前</span><span class="c-score__head is-num" data-field="labels.1" data-role="label">改版后</span></div>
+          <div class="blk" data-el="cmp.rows.0" data-fact="F05">
+            <div class="c-hero hero"><p class="c-hero__name" data-field="rows.0.label" data-role="label" data-part="name">步骤数</p><p class="c-hero__line" data-part="line"><span class="c-hero__old" data-field="rows.0.values.0" data-role="number">7</span><span class="c-hero__arrow" data-field="mark" data-role="number">→</span><span class="c-hero__new" data-field="rows.0.values.1" data-role="number-hero">3</span></p><p class="c-hero__caption" data-part="caption"><span data-ref="cmp.labels.0" data-role="label">改版前</span><span data-field="mark" data-role="label">　→　</span><span class="t-b" data-ref="cmp.labels.1" data-role="label">改版后</span></p></div>
+            <div class="c-score c-score__row is-focus score" style="top: var(--f-row-h);"><i class="c-score__bar" data-part="bar"></i><span class="c-score__cell is-name" data-field="rows.0.label" data-role="body">步骤数</span><span class="c-score__cell is-num" data-field="rows.0.values.0" data-role="body">7</span><span class="c-score__cell is-num t-hero" data-field="rows.0.values.1" data-role="body">3</span></div>
+          </div>
+          <div class="c-score c-score__row is-band score" data-el="cmp.rows.1" data-fact="F09" style="top: calc(2 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="rows.1.label" data-role="body">首日完成率</span><span class="c-score__cell is-num" data-field="rows.1.values.0" data-role="body">46%</span><span class="c-score__cell is-num t-b" data-field="rows.1.values.1" data-role="body">71%</span></div>
+          <div class="c-score c-score__row is-last score" data-el="cmp.rows.2" data-fact="F09" style="top: calc(3 * var(--f-row-h));"><span class="c-score__cell is-name" data-field="rows.2.label" data-role="body">平均用时</span><span class="c-score__cell is-num" data-field="rows.2.values.0" data-role="body">12 分钟</span><span class="c-score__cell is-num t-b" data-field="rows.2.values.1" data-role="body">5 分钟</span></div>
+        </div>
+        <div class="c-why" data-el="x1" data-show="handout"><div class="c-why__label" data-part="label"><span data-field="fixed" data-role="label">说明</span></div><p class="c-why__text is-dim" data-field="text" data-role="body" data-part="text">比较窗口为改版前后各 4 周。</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

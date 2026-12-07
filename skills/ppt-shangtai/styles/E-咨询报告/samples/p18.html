@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p18</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.res { left: 0; top: calc(381.6px - var(--row-unit-line)); width: 403.2px; }
+.how { left: 446.4px; top: var(--e-ct); width: calc(var(--e-main-w) - 446.4px); }
+.how .c-rows__row { grid-template-columns: minmax(0, 1fr); padding: 30px 0 32px; }
+.how .c-rows__text { font-size: var(--s-agenda-desc); }
+.how-label { margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<!-- 结果配做法：左边一个主角数（大数字组件），右边「主要靠」加几件做法，一件一行、行间发丝线；右栏「要记住的」。 -->
+<main class="slide" data-page="p18">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <nav class="c-nav t-chrome" data-el="frame-nav" data-role="footnote"><span class="c-nav__item is-current" data-part="item" data-field="frame">结果<span class="c-nav__bar" data-part="bar-nav"></span></span><span class="c-nav__item" data-part="item" data-field="frame">过程</span><span class="c-nav__item" data-part="item" data-field="frame">数据</span><span class="c-nav__item" data-part="item" data-field="frame">明年</span></nav>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：增长看板，2026 年 1–11 月</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">18</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">次月留存从 31% 提到 42%，主要靠三件事</h1><div class="c-heading__rule" data-part="rule"></div></header>
+    <section class="c-body" data-area="body">
+      <div class="c-kpi is-hero res" data-el="n1" data-fact="F01"><div class="c-kpi__value" data-field="value" data-role="number-hero" data-part="value">42%</div><div class="c-kpi__rule" data-part="rule"></div><div class="c-kpi__label" data-field="label" data-role="label" data-part="label">次月留存</div><div class="c-kpi__sub" data-field="sub" data-role="label" data-part="sub">去年 31%</div></div>
+      <div class="how" data-el="m1" data-fact="F04 F05 F07">
+        <p class="t-unit how-label" data-field="label" data-role="label"><b>主要靠</b></p>
+        <div class="c-rows">
+          <div class="c-rows__row"><span class="c-rows__text" data-field="items.0.text" data-role="body" data-part="text">修好注册流程里 7 处断点</span></div>
+          <div class="c-rows__row"><span class="c-rows__text" data-field="items.1.text" data-role="body" data-part="text">新手引导从 7 步改成 3 步</span></div>
+          <div class="c-rows__row"><span class="c-rows__text" data-field="items.2.text" data-role="body" data-part="text">老带新活动跑通</span></div>
+        </div>
+      </div>
+      <aside class="c-panel" data-el="tk" style="left: var(--e-side-x); top: var(--e-ct); width: var(--e-side-w); height: calc(var(--e-panel-bottom) - var(--e-ct));"><div class="c-panel__bar" data-part="bar"></div><div class="c-panel__tag" data-part="tag" data-field="fixed" data-role="label">要记住的</div><p class="c-panel__point" data-part="point" data-field="text" data-role="body" data-keep-lines><span class="c-panel__para">新手引导改版是这一年最重要的一件事</span></p></aside>
+    </section>
+  </div>
+</main>
+</body>
+</html>

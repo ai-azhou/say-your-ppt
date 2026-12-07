@@ -1,0 +1,2226 @@
+{
+  "schema": "style-pack/0.3",
+  "id": "F-jingying",
+  "name": "经营复盘",
+  "origin": {
+    "kind": "builtin",
+    "from": "内置风格，按常见的经营复盘写法重新设计并编写版式、组件和样张。",
+    "pages": 12,
+    "made_at": "2026-12-07",
+    "input": "pptx"
+  },
+  "idea": "对着目标交代结果的经营复盘：白底细线，标题写结果和方向，标题下一行写清和谁比、哪段时间，有原因的页在同一个位置写原因和依据（只放原话和记录，不编）；颜色只给状态（● 绿达成、▲ 黄要补、■ 红未达成）和正在讲的那一个指标（蓝），没达成的和达成的一样醒目。",
+  "fit": [
+    "年度述职、季度 / 月度复盘，尤其是背指标的人（业务、运营、销售、增长）",
+    "绩效汇报、项目进度评审、周期性指标汇报（每期同一个版面，和上一期对着看）",
+    "有目标、有实际、要讲偏差和原因、要落到负责人和日期的汇报",
+    "要打印、黑白复印、发给人翻着看的材料（状态靠形状和字，不只靠颜色）"
+  ],
+  "avoid": [
+    "几乎没有数字、主要讲故事和感受的分享（这套的版面全围着数字和口径转）",
+    "需要大图营造气氛的发布和宣传。",
+    "以少量大字为主的上台演讲。",
+    "拿不出对比口径的数（这套每个数都要写清和谁比、哪段时间；拿不出来就进待核清单）"
+  ],
+  "page": {
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "safe_margin_in": {
+      "left": 0.5,
+      "right": 0.5,
+      "top": 0.5,
+      "bottom": 0.56
+    },
+    "grid": {
+      "columns": 2,
+      "gutter_in": 0.05,
+      "column_in": 1.45,
+      "body_col_x_in": 2.0,
+      "note": "左栏放原因或引语标签，正文从 2.0 英寸起，表格和图表占 12.333 英寸通栏。"
+    },
+    "rows_in": {
+      "running_head": 0.5,
+      "head_rule": 0.78,
+      "title": 0.92,
+      "basis": 1.58,
+      "content_top": 2.12,
+      "why_rule": 5.42,
+      "foot_rule": 6.62,
+      "footer": 6.7,
+      "body_bottom": 6.37
+    },
+    "regions": "每页位置固定：标题带（结果和方向）→ 口径行（和谁比、数据期）→ 内容区（数字、表格、图表）→ 原因行（标签、依据、一两句）→ 出处和页码。回来看的人按位置读。",
+    "dark_pages": "封面和章节页为整版深色，省去常规页眉、页脚。",
+    "rows_note": "body_bottom：内容区（data-area=body）的底，页脚细线上方 0.25 英寸；原因行在 why_rule，内容多时往上让"
+  },
+  "color": {
+    "bg": "FFFFFF",
+    "bg_alt": "F4F6F8",
+    "surface": "F4F6F8",
+    "text_1": "1E293B",
+    "text_2": "475569",
+    "text_3": "5B6779",
+    "rule": "1E293B",
+    "hair": "CBD5E1",
+    "accent": "2B6CB0",
+    "accent_soft": "EAF0F7",
+    "on_accent": "FFFFFF",
+    "data": [
+      "2B6CB0",
+      "94A3B8",
+      "1E293B",
+      "64748B",
+      "CBD5E1",
+      "475569"
+    ],
+    "good": "2E7D5B",
+    "warn": "B7791F",
+    "bad": "B4342C",
+    "warn_text": "9A651A",
+    "bg_dark": "1E293B",
+    "on_dark": "FFFFFF",
+    "on_dark_2": "CBD5E1",
+    "on_dark_3": "94A3B8",
+    "grid": "E2E8F0"
+  },
+  "color_note": {
+    "warn_text": "关注黄 B7791F 在白底上只有 3.64:1，压在小于 24 磅的字上不够 4.5；▲ 记号本身是图形（要求 3:1）照用 B7791F，跟着的字用同一色相加深的 9A651A",
+    "data": "Focus 蓝打头，后面全是 slate 灰阶；绿黄红不进图表系列色（不把状态色当装饰），状态要上图时单独给那根柱子、那个点上色并配记号",
+    "bg_dark": "封面、章节页的底（就是 Ink）；上面的字分三级：白、CBD5E1、94A3B8",
+    "grid": "图表网格线"
+  },
+  "font": {
+    "title": {
+      "latin": "Inter",
+      "ea": "Microsoft YaHei",
+      "weight": "bold",
+      "file": [
+        "fonts/Inter-Bold.ttf"
+      ],
+      "fallback": {
+        "win": {
+          "latin": "Arial",
+          "ea": "Microsoft YaHei"
+        },
+        "mac": {
+          "latin": "Helvetica Neue",
+          "ea": "PingFang SC"
+        }
+      }
+    },
+    "body": {
+      "latin": "Inter",
+      "ea": "Microsoft YaHei",
+      "weight": "regular",
+      "file": [
+        "fonts/Inter-Regular.ttf"
+      ],
+      "fallback": {
+        "win": {
+          "latin": "Arial",
+          "ea": "Microsoft YaHei"
+        },
+        "mac": {
+          "latin": "Helvetica Neue",
+          "ea": "PingFang SC"
+        }
+      }
+    },
+    "number": {
+      "latin": "Inter",
+      "ea": "Microsoft YaHei",
+      "weight": "bold",
+      "file": [
+        "fonts/Inter-Bold.ttf"
+      ],
+      "fallback": {
+        "win": {
+          "latin": "Arial",
+          "ea": "Microsoft YaHei"
+        },
+        "mac": {
+          "latin": "Helvetica Neue",
+          "ea": "PingFang SC"
+        }
+      },
+      "note": "主角大数字（80 磅）用 Inter 粗"
+    },
+    "number_table": {
+      "latin": "Microsoft YaHei",
+      "ea": "Microsoft YaHei",
+      "weight": "regular",
+      "file": [],
+      "fallback": {
+        "win": {
+          "latin": "Microsoft YaHei",
+          "ea": "Microsoft YaHei"
+        },
+        "mac": {
+          "latin": "PingFang SC",
+          "ea": "PingFang SC"
+        }
+      },
+      "note": "表格和页码用微软雅黑，同一字重的数字等宽。",
+      "weight_note": "常规和粗体两档都用（表格里新数、Q 号是粗体）。两档数字字宽有差。"
+    },
+    "label": {
+      "latin": "Inter",
+      "ea": "Microsoft YaHei",
+      "weight": "bold",
+      "file": [
+        "fonts/Inter-Bold.ttf"
+      ],
+      "fallback": {
+        "win": {
+          "latin": "Arial",
+          "ea": "Microsoft YaHei"
+        },
+        "mac": {
+          "latin": "Helvetica Neue",
+          "ea": "PingFang SC"
+        }
+      }
+    },
+    "quote": {
+      "latin": "Inter",
+      "ea": "Microsoft YaHei",
+      "weight": "regular",
+      "file": [
+        "fonts/Inter-Regular.ttf"
+      ],
+      "fallback": {
+        "win": {
+          "latin": "Arial",
+          "ea": "Microsoft YaHei"
+        },
+        "mac": {
+          "latin": "Helvetica Neue",
+          "ea": "PingFang SC"
+        }
+      }
+    }
+  },
+  "fallback": {
+    "Inter": {
+      "win": "Arial",
+      "mac": "Helvetica Neue"
+    },
+    "Microsoft YaHei": {
+      "win": "Microsoft YaHei",
+      "mac": "PingFang SC"
+    }
+  },
+  "fallback_note": "表格数字和中文单位都用微软雅黑。Mac 浏览器可回退到苹方。",
+  "size_pt": {
+    "display": 50,
+    "title": 28,
+    "subtitle": 20,
+    "body": 16,
+    "label": 13,
+    "caption": 12,
+    "footnote": 10,
+    "number_hero": 80,
+    "number": 36,
+    "table": 16,
+    "table_head": 12,
+    "running_head": 10.5,
+    "section_title": 44,
+    "section_number": 44,
+    "statement": 96,
+    "quote": 36,
+    "agenda": 20,
+    "chart_label": 11,
+    "basis": 12,
+    "head": 12,
+    "name": 15,
+    "when": 18,
+    "tag": 22,
+    "agenda_no": 16,
+    "period": 12,
+    "chart": 11,
+    "axis": 10.5,
+    "note": 12,
+    "evidence": 10.5,
+    "byline": 12,
+    "lead": 28,
+    "quote_src": 16,
+    "hero_old": 36,
+    "hero_arrow": 28,
+    "cover_kicker": 15,
+    "reason": 16,
+    "handout": 16
+  },
+  "size_note": {
+    "scale": "标题 28 磅、正文 16 磅、表格 15–16 磅、口径 12 磅、书眉 10.5 磅、出处和页码 10 磅。",
+    "number_hero": "主角大数字 80，旧数 36：「从多少到多少」新数是旧数的两倍多",
+    "statement": "结论大字 96，一行 ≤ 8 字",
+    "v0.3": "组件按角色读取字号，上台版正文至少 18 磅、标签至少 14 磅、依据至少 12 磅、署名至少 14 磅。"
+  },
+  "floor_pt": {
+    "title": 28,
+    "body": 14,
+    "body_on_stage": 18,
+    "label": 10.5,
+    "footnote": 10,
+    "chart_label": 10.5
+  },
+  "line_height": {
+    "title": {
+      "unit": "factor",
+      "value": 1.21,
+      "ppt_factor": 1.0,
+      "where": "标题、数字单行"
+    },
+    "body": {
+      "unit": "factor",
+      "value": 1.63,
+      "ppt_factor": 1.35,
+      "where": "模板正文占位符（多行正文）"
+    },
+    "reason": {
+      "unit": "pt",
+      "value": 26,
+      "where": "原因行正文（16 磅字，固定 26 磅）"
+    },
+    "list": {
+      "unit": "pt",
+      "value": 25,
+      "where": "时间线两行的说明（16 磅字，固定 25 磅）"
+    },
+    "number": {
+      "unit": "factor",
+      "value": 1.21,
+      "ppt_factor": 1.0,
+      "where": "数字都单行"
+    },
+    "quote": {
+      "unit": "pt",
+      "value": 54,
+      "where": "引语两行（36 磅字，固定 54 磅，约 1.5 倍）"
+    },
+    "table": {
+      "unit": "factor",
+      "value": 1.21,
+      "ppt_factor": 1.0,
+      "where": "表格格子都单行"
+    },
+    "single": {
+      "unit": "factor",
+      "value": 1.21,
+      "ppt_factor": 1.0,
+      "where": "其余单行的字（书眉、口径行、标签、表格格子）"
+    }
+  },
+  "line_height_note": "因数型行距乘以字号，固定行距直接使用磅数。",
+  "shape": {
+    "radius_in": 0,
+    "hair_pt": 0.75,
+    "rule_pt": 1.0,
+    "table_row_rule_pt": 0.5,
+    "axis_pt": 2.25,
+    "focus_bar_in": 0.05,
+    "card": "flat：不用卡片和面板，分区用细线和留白；表格隔行用 Surface 浅灰",
+    "shadow": {
+      "has": false,
+      "shape_effects": "样张和模板的形状都没写阴影（没有 effectLst / outerShdw）",
+      "theme_reference": "随包组件使用无阴影形状。",
+      "visual": "看样张逐页图确认没有阴影"
+    },
+    "image": "只放当证据的图（现场、实物、截图里的状态就是结论的那种）：裁到证据本身，图注写日期、地点、来源；不修图，不做满版氛围图"
+  },
+  "motif": [
+    {
+      "what": "页眉、页脚两条细线",
+      "where": "除封面、章节页以外每页",
+      "how": "0.75 磅 CBD5E1，从左边距通到右边距；页眉线上面左边书眉（报告名 · 组名）、右边章名（粗）；页脚线下面左边出处、右边两位页码",
+      "dont": "别换成粗线、彩色线，别缩成装饰小条"
+    },
+    {
+      "what": "口径行",
+      "where": "标题下一行（有数的页都要）",
+      "how": "12 磅：「对比口径：去年 · 数据期：2026 年 1–11 月」这种句式；图表页写图名原句和参照线（「1–11 月次月留存（%） · 虚线：去年 31%」）；表格页、明年页写状态图例",
+      "dont": "别省略、别挪到页脚；同一页不出现两种口径的数而不标"
+    },
+    {
+      "what": "原因行",
+      "where": "每页同一个位置（内容区下方、页脚线上方）；只在材料里有原因、有依据的页出现（样张第 5、7、8 页），没有就空着",
+      "how": "一根细线；左边标签（原因 / 要点，13 粗）和依据（10.5 灰）；右边放材料原句，或原表格那一行的格子原样（新手引导三步版 · 6 月 · ● 有效 · 次月留存），16 磅",
+      "dont": "别放到右边侧栏（会和咨询报告长一样）；别自己改写、总结成句子；没依据别编，真要写就写「原因还没查清」"
+    },
+    {
+      "what": "状态记号 ● ■ ▲",
+      "where": "实验表、明年页、待核清单、口径行的图例",
+      "how": "记号和字一起出现，同一个颜色：● 有效 / 达成（绿）、■ 无效 / 未达成（红）、▲ 待定 / 待核（黄，字加深）",
+      "dont": "别只靠颜色；别把没达成的变灰、缩小；别拿状态色做装饰或强调"
+    },
+    {
+      "what": "蓝条",
+      "where": "记分卡、对比表里正在讲的那一行",
+      "how": "表格左边一根 0.05 英寸的 Focus 蓝竖条，那一行的新数也用蓝；目录每章前重复时，当前章那一行也用它",
+      "dont": "一页只一根；别给整行铺蓝底"
+    },
+    {
+      "what": "深色整版",
+      "where": "封面、章节页",
+      "how": "Ink 1E293B 满版，不带页眉页脚；封面一小段浅灰短线，章节页一根通栏细线",
+      "dont": "别用在内容页，别加渐变、光晕"
+    },
+    {
+      "what": "灰虚线参照",
+      "where": "走势图",
+      "how": "1.25 磅 94A3B8 虚线，线尾标「去年 31%」；口径行里写「虚线：去年 31%」",
+      "dont": "别画成目标线的样子（目标线要另标「目标」）"
+    }
+  ],
+  "decor": [],
+  "decor_note": "这套不用纹理、图片、角花、图标；线、色块、记号都是原生形状和文字",
+  "semantics": {
+    "●": {
+      "color": "2E7D5B",
+      "means": "有效 / 达成（实验结论有效；有目标时 = 达到目标）",
+      "where": "实验表第一列、原因行里的「有效」二字、口径行图例",
+      "dont": "不表示「好看」「重要」；没有目标时不给指标亮绿"
+    },
+    "■": {
+      "color": "B4342C",
+      "means": "无效 / 未达成；和 ● 一样醒目，不变灰",
+      "where": "实验表第一列、口径行图例",
+      "dont": "不表示「危险」「强调」；别拿红色标重点"
+    },
+    "▲": {
+      "color": "B7791F",
+      "text_color": "9A651A",
+      "means": "要补的：待定（没写负责人、没定时间）、待核（没找到出处的数）；有目标时也表示「接近红线，要盯」",
+      "where": "明年页的负责人列、待核清单的状态列、口径行说明",
+      "dont": "别用在已经定了、核过的东西上"
+    },
+    "蓝（数字、蓝条、放大的点）": {
+      "color": "2B6CB0",
+      "means": "正在讲的那个指标或那一步，一页一处；不表示好坏",
+      "where": "记分卡和对比表的蓝条和新数、走势图 6 月那个点和注释、时间线 Q2 节点",
+      "dont": "别用蓝表示「达成」；别一页蓝好几处"
+    },
+    "灰虚线": {
+      "color": "94A3B8",
+      "means": "对比参照（去年）；口径行里写明「虚线：去年 31%」",
+      "where": "走势图",
+      "dont": "不是目标线；目标线要另画并标「目标」"
+    },
+    "「—」（灰）": {
+      "color": "5B6779",
+      "means": "这一格材料里没有数；不拿估算顶上",
+      "where": "记分卡",
+      "dont": "别留空白格，也别填 0"
+    },
+    "深色整版": {
+      "color": "1E293B",
+      "means": "段落切换（封面、章节页），不放数据",
+      "where": "第 1、3 页",
+      "dont": "别用在内容页"
+    },
+    "note": "主技能给状态上色前先读这一项：这套没有目标时不亮绿黄红（共用示意内容没有年初目标，所以记分卡只比去年）；实验的「有效 / 无效」是实验平台给的结论，可以直接上 ● ■。"
+  },
+  "rules": [
+    "标题写结果和方向（从多少到多少、改成了什么），不只写指标名",
+    "有数的页，标题下一行写口径：和谁比（去年、目标、改版前）、数据期；今年、去年、目标、预测、改版前后的数要标清，不混在一起",
+    "原因写依据；原因行只放材料原句或原表格的格子，不改写；没依据就不放，或写「原因还没查清」",
+    "颜色只给声明过的状态（● 绿达成 / 有效、▲ 黄要补、■ 红未达成 / 无效）和正在讲的那一个指标（蓝）；状态色一定配记号和字",
+    "没达成的、无效的和达成的一样醒目：同样的字号和粗细，不变灰",
+    "蓝一页只给一处：正在讲的那个指标、那个点、那一行",
+    "每件事写负责人和时间；材料里没写负责人就空着，整栏都空就去掉这一栏（不写「待定」，那是编出来的状态）",
+    "没出处、口述、估算的数不进正文，进待核清单标 ▲ 待核",
+    "图表纵轴从 0 开始不截断；参照线写清是什么；只注释一处",
+    "表格数字列用微软雅黑右对齐，单位和小数位全篇一致",
+    "不用卡片、圆角、阴影、渐变、仪表盘装饰；分区用细线和留白",
+    "白底；深色只给封面和章节页",
+    "字号：标题 ≥ 28，正文 ≥ 14，标签和注释 ≥ 10.5，出处和页码 ≥ 10；离页边 ≥ 0.5 英寸",
+    "中文标题不加宽、不压扁；不算差值、比例、倍数、合计，材料里没写的数不写",
+    "页面上的字都从内容来；风格自己的标签、栏名只能用 fixed_text 里列的，状态词（待定、待核）不算标签，不写；● ■ ▲ 记号单独写一段 mark，后面的字从内容来"
+  ],
+  "motion": {
+    "default": "restrained",
+    "restrained": "换页淡入；页内只用出现、淡入、颜色强调，讲到哪项亮哪项，每页最多点两下（档位定义以主技能为准；这套的数据页建议整页一起出现，只用颜色强调点到正在讲的那一项，复盘材料要被翻着读，别让动画挡住数；发给领导版不加页内动画）",
+    "standard": "在克制档上加：图表整体「擦除」从左进；一页最多一步",
+    "allowed": [
+      "出现",
+      "淡入",
+      "颜色强调",
+      "擦除（从左）"
+    ],
+    "not_allowed": [
+      "缩放",
+      "弹跳",
+      "旋转",
+      "飞入",
+      "数字滚动",
+      "任何循环动画"
+    ]
+  },
+  "fixed_text": [
+    {
+      "text": "目录",
+      "use": "目录页标题"
+    },
+    {
+      "text": "原因",
+      "use": "原因行的标签"
+    },
+    {
+      "text": "要点",
+      "use": "原因行位置放要记住的那句时的标签"
+    },
+    {
+      "text": "说明",
+      "use": "原因行位置放补充那句时的标签；记分卡、待核表、概述的栏名"
+    },
+    {
+      "text": "依据：",
+      "use": "原因行依据的前缀"
+    },
+    {
+      "text": "原话",
+      "use": "引语页左边的标签"
+    },
+    {
+      "text": "指标",
+      "use": "记分卡、对比表第一栏的栏名"
+    },
+    {
+      "text": "时间",
+      "use": "计划的栏名"
+    },
+    {
+      "text": "做什么",
+      "use": "计划的栏名"
+    },
+    {
+      "text": "负责",
+      "use": "计划的栏名（负责人整栏都空时不出现）"
+    },
+    {
+      "text": "数字",
+      "use": "待核表的栏名"
+    },
+    {
+      "text": "我替你假设了这些：",
+      "use": "待核页右边单列表的表头"
+    },
+    {
+      "text": "问题",
+      "use": "两栏对照的栏名"
+    },
+    {
+      "text": "做法",
+      "use": "两栏对照的栏名"
+    },
+    {
+      "text": "虚线：",
+      "use": "图表页口径行里参照线的前缀"
+    }
+  ],
+  "limits": {
+    "accent_per_page": 1,
+    "accent_structural_parts": [],
+    "note": "这套没有每页都蓝的结构槽：蓝条、蓝数字、蓝节点都是「正在讲的那一项」，算强调，只给 key 那个块"
+  },
+  "chart": {
+    "line": {
+      "series_colors": [
+        "text_1",
+        "data_2"
+      ],
+      "highlight": "highlight 的点放大到 10 磅、accent，标签粗蓝 12 磅",
+      "line_pt": 2.25,
+      "markers": {
+        "show": true,
+        "size_px": 12
+      },
+      "value_labels": {
+        "show": true,
+        "position": "点的上方",
+        "font": "body",
+        "size_role": "chart",
+        "color": "text_2"
+      },
+      "category_labels": {
+        "font": "body",
+        "size_role": "chart",
+        "case": "保留材料中的大小写",
+        "color": "text_2"
+      },
+      "value_axis": {
+        "show": true,
+        "from_zero": true,
+        "tick_labels": {
+          "size_role": "axis",
+          "color": "text_3"
+        },
+        "line": false
+      },
+      "gridlines": {
+        "show": true,
+        "color": "grid",
+        "pt": 0.5
+      },
+      "axis_line": {
+        "show": true,
+        "color": "hair",
+        "pt": 0.75
+      },
+      "reference": {
+        "color": "data_2",
+        "pt": 1.25,
+        "dash": "虚线",
+        "label": "线尾、点的下面，text_3"
+      },
+      "legend": {
+        "show": false,
+        "note": "多个系列时放下面"
+      },
+      "from_pages": [
+        8
+      ]
+    },
+    "barh": {
+      "series_colors": [
+        "text_1",
+        "data_2"
+      ],
+      "highlight": "highlight 的那根 accent",
+      "gap_width_pct": 65,
+      "value_labels": {
+        "show": true,
+        "position": "条尾外",
+        "font": "body",
+        "size_role": "chart",
+        "color": "text_2"
+      },
+      "category_labels": {
+        "font": "body",
+        "size_role": "chart",
+        "case": "保留材料中的大小写",
+        "color": "text_2"
+      },
+      "value_axis": {
+        "show": true,
+        "from_zero": true
+      },
+      "gridlines": {
+        "show": true,
+        "color": "grid",
+        "pt": 0.5
+      },
+      "axis_line": {
+        "show": true,
+        "color": "hair",
+        "pt": 0.75
+      },
+      "legend": {
+        "show": false
+      },
+      "from_pages": [],
+      "note": "横条图延续竖柱的系列色和标签规则。"
+    },
+    "bar": {
+      "series_colors": [
+        "text_1",
+        "data_2"
+      ],
+      "highlight": "highlight 的那根 accent",
+      "gap_width_pct": 65,
+      "value_labels": {
+        "show": true,
+        "position": "柱顶",
+        "font": "body",
+        "size_role": "chart",
+        "color": "text_2"
+      },
+      "category_labels": {
+        "font": "body",
+        "size_role": "chart",
+        "case": "保留材料中的大小写",
+        "color": "text_2"
+      },
+      "value_axis": {
+        "show": true,
+        "from_zero": true
+      },
+      "gridlines": {
+        "show": true,
+        "color": "grid",
+        "pt": 0.5
+      },
+      "axis_line": {
+        "show": true,
+        "color": "hair",
+        "pt": 0.75
+      },
+      "legend": {
+        "show": false
+      },
+      "from_pages": [],
+      "note": "样张没出竖柱；照横条和折线的规矩给的默认（纵轴从 0、浅网格线、每根标数、只蓝一根）"
+    }
+  },
+  "components": [
+    {
+      "name": "runhead",
+      "class": "c-runhead",
+      "what_for": "书眉：报告名 · 组名（页眉细线上面左边）",
+      "deck": "meta.report、meta.team",
+      "parts": [
+        {
+          "name": "report",
+          "what": "meta.report",
+          "width_px": 1152,
+          "width_from": "书眉框 8.0 英寸",
+          "chars_per_line": 54
+        },
+        {
+          "name": "team",
+          "what": "meta.team",
+          "width_px": 1152,
+          "width_from": "同上",
+          "chars_per_line": 54
+        }
+      ],
+      "repeat": "每页一个（深色页除外）",
+      "grows": "不折行",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "行"
+      },
+      "from_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "usage": "无",
+      "native_notes": "frame 层文本框",
+      "css": true
+    },
+    {
+      "name": "chapter",
+      "class": "c-chapter",
+      "what_for": "书眉右边：本页章名（粗）",
+      "deck": "页面的 chapter",
+      "parts": [
+        {
+          "name": "chapter",
+          "what": "章名（meta.chapters[].title）",
+          "width_px": 432,
+          "width_from": "章名框 4.0 英寸",
+          "chars_per_line": 20
+        }
+      ],
+      "repeat": "每页一个（深色页、待核页除外）",
+      "grows": "不折行",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "个"
+      },
+      "from_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "usage": "无",
+      "native_notes": "frame 层文本框，右对齐",
+      "css": true
+    },
+    {
+      "name": "pagerule",
+      "class": "c-pagerule",
+      "what_for": "页眉、页脚两条细线（0.75 磅 CBD5E1，边距到边距）",
+      "deck": "—",
+      "parts": [
+        {
+          "name": "rule",
+          "what": "一根线"
+        }
+      ],
+      "repeat": "每页两根（深色页除外）",
+      "grows": "不长",
+      "capacity": {
+        "max": 2,
+        "comfortable": 2,
+        "unit": "根"
+      },
+      "from_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "usage": "无",
+      "native_notes": "frame 层线",
+      "css": true
+    },
+    {
+      "name": "footer",
+      "class": "c-footer",
+      "what_for": "页脚：左下出处、右下两位页码（等宽数字）",
+      "deck": "页面的 source；页码",
+      "parts": [
+        {
+          "name": "source",
+          "what": "出处（页面 source）",
+          "width_px": 1380,
+          "width_from": "通栏减页码格 1.25 英寸和 1.5 英寸留白",
+          "chars_per_line": 69
+        },
+        {
+          "name": "folio",
+          "what": "两位页码",
+          "width_px": 180,
+          "width_from": "页码格 1.25 英寸",
+          "chars_per_line": 9
+        }
+      ],
+      "repeat": "每页一个（深色页除外）",
+      "grows": "不折行",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "行"
+      },
+      "from_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "usage": "无",
+      "native_notes": "frame 层；data-area=footer",
+      "css": true
+    },
+    {
+      "name": "heading",
+      "class": "c-heading",
+      "what_for": "标题：写结果和方向（28 粗，顶对齐）",
+      "deck": "页面 title；目录页用白名单「目录」",
+      "parts": [
+        {
+          "name": "title",
+          "what": "页面 title",
+          "width_px": 1776,
+          "width_from": "左右边距之间",
+          "chars_per_line": 31
+        }
+      ],
+      "repeat": "每页一个（深色页、结论大字、引语页除外）",
+      "grows": "最多两行，口径行跟着往下",
+      "capacity": {
+        "max": 2,
+        "comfortable": 1,
+        "unit": "行"
+      },
+      "from_pages": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12
+      ],
+      "usage": "无",
+      "native_notes": "文本框",
+      "css": true,
+      "fixed_text": [
+        "目录"
+      ]
+    },
+    {
+      "name": "body",
+      "class": "c-body",
+      "what_for": "内容区：从口径行（1.58 英寸）到页脚细线上方 0.25 英寸；左边标签栏 1.45 英寸，正文栏从 2.0 英寸起",
+      "deck": "—",
+      "parts": [],
+      "repeat": "每页一个",
+      "grows": "不长",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "个"
+      },
+      "from_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "usage": "无",
+      "native_notes": "只定位置",
+      "css": true
+    },
+    {
+      "name": "basis",
+      "class": "c-basis",
+      "what_for": "口径行：和谁比、数据期；前半句 text_2，后半句 text_3；图表页写图名原句和参照线，表格页写状态图例",
+      "deck": "口径 text；图表 label / reference.label",
+      "parts": [
+        {
+          "name": "basis",
+          "what": "口径 text，或图表 label + 参照线",
+          "width_px": 1776,
+          "width_from": "左右边距之间",
+          "chars_per_line": 74
+        }
+      ],
+      "repeat": "有数的页一行",
+      "grows": "不折行",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "行"
+      },
+      "from_pages": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "usage": "无",
+      "native_notes": "一个文本框，两种字色",
+      "css": true,
+      "fixed_text": [
+        "虚线："
+      ]
+    },
+    {
+      "name": "why",
+      "class": "c-why",
+      "what_for": "原因行：一根细线；左边标签（原因 / 要点 / 说明）和依据，右边材料原句（第一段粗）",
+      "deck": "原因 text / evidence；要记住的 text；补充 text",
+      "parts": [
+        {
+          "name": "label",
+          "what": "标签（白名单「原因」「要点」「说明」）+ 依据（原因 evidence，前缀「依据：」）",
+          "width_px": 216,
+          "width_from": "标签栏 1.45 英寸 + 0.05",
+          "chars_per_line": 8
+        },
+        {
+          "name": "text",
+          "what": "原因 text / 要记住的 text / 补充 text",
+          "width_px": 1560,
+          "width_from": "正文栏：2.0 英寸到右边距",
+          "chars_per_line": 48
+        }
+      ],
+      "repeat": "每页同一个位置（5.42 英寸），最多 4 行；发给领导版补的那句也放这里（标签「说明」）",
+      "grows": "多了往上让，内容区跟着变矮",
+      "capacity": {
+        "max": 4,
+        "comfortable": 2,
+        "unit": "行"
+      },
+      "from_pages": [
+        5,
+        7,
+        8
+      ],
+      "usage": "无",
+      "native_notes": "线 + 每格一个文本框，一行打一组",
+      "css": true,
+      "fixed_text": [
+        "原因",
+        "要点",
+        "说明",
+        "依据："
+      ]
+    },
+    {
+      "name": "hero",
+      "class": "c-hero",
+      "what_for": "主角「从多少到多少」：指标名，旧数（36 灰）→ 新数（80 粗蓝）同一基线，下面一行对比口径",
+      "deck": "数 value / label / compare；对比 rows[hero] / labels",
+      "parts": [
+        {
+          "name": "name",
+          "what": "指标名（数 label / 对比 rows.label）",
+          "width_px": 676.8,
+          "width_from": "主角块 4.7 英寸",
+          "chars_per_line": 22
+        },
+        {
+          "name": "line",
+          "what": "旧数（compare.value / values.0）、箭头（mark）、新数（value / values.1）",
+          "width_px": 676.8,
+          "width_from": "同上",
+          "chars_per_line": 4
+        },
+        {
+          "name": "caption",
+          "what": "对比口径（compare.label，或对比 labels）",
+          "width_px": 676.8,
+          "width_from": "同上",
+          "chars_per_line": 28
+        }
+      ],
+      "repeat": "一页一个",
+      "grows": "数长了字号按 36/80 → 32/66 → 28/54 往下退",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "个主角"
+      },
+      "from_pages": [
+        5,
+        6
+      ],
+      "usage": "无",
+      "native_notes": "三段字；新数蓝只给 key 那个块",
+      "css": true
+    },
+    {
+      "name": "score",
+      "class": "c-score",
+      "what_for": "记分卡 / 对比表的一行：线 + 字拼（每一行能单独点出来）；表头上下、表尾 1 磅 Ink 线，行间细线，隔行浅灰；正在讲的那一行左边蓝条、新数蓝",
+      "deck": "数 label / value / compare / sub；对比 rows",
+      "parts": [
+        {
+          "name": "bar",
+          "what": "正在讲的那一行左边的蓝条（0.05 英寸）"
+        }
+      ],
+      "repeat": "一个指标一行",
+      "grows": "行多了换小一号或拆页",
+      "capacity": {
+        "max": 6,
+        "comfortable": 4,
+        "unit": "行"
+      },
+      "from_pages": [
+        5,
+        6
+      ],
+      "usage": "无",
+      "native_notes": "每行一组，底色用矩形，线单画，每格一个文本框。数字栏用微软雅黑右对齐。",
+      "css": true,
+      "fixed_text": [
+        "指标",
+        "说明"
+      ]
+    },
+    {
+      "name": "toc",
+      "class": "c-toc",
+      "what_for": "目录、并列：一条一行，编号（灰、等宽数字）、粗名称、冒号、一句话；上下 Ink 线，行间细线",
+      "deck": "条目 items（no / title / text）",
+      "parts": [
+        {
+          "name": "no",
+          "what": "编号（条目 no）",
+          "width_px": 108,
+          "width_from": "编号栏 0.75 英寸",
+          "chars_per_line": 3
+        },
+        {
+          "name": "text",
+          "what": "名称 + ：+ 一句话（条目 title / text）",
+          "width_px": 1668,
+          "width_from": "通栏减编号栏",
+          "chars_per_line": 41
+        }
+      ],
+      "repeat": "一条一行，几行平分高度",
+      "grows": "一句话一行；并列页说明两行内",
+      "capacity": {
+        "max": 5,
+        "comfortable": 4,
+        "unit": "条"
+      },
+      "from_pages": [
+        2
+      ],
+      "usage": "无",
+      "native_notes": "每行一组；冒号写成 mark",
+      "css": true
+    },
+    {
+      "name": "dark",
+      "class": "c-dark",
+      "what_for": "深色整版底（封面、章节页）",
+      "deck": "—",
+      "parts": [
+        {
+          "name": "dark",
+          "what": "满版深色矩形"
+        }
+      ],
+      "repeat": "深色页一个",
+      "grows": "不长",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "个"
+      },
+      "from_pages": [
+        1,
+        3
+      ],
+      "usage": "无",
+      "native_notes": "bg 层矩形",
+      "css": true
+    },
+    {
+      "name": "cover",
+      "class": "c-cover",
+      "what_for": "封面：浅灰短线、报告名、主张（50 粗白）、一行结果",
+      "deck": "小标、页面 title、副标题、补充",
+      "parts": [
+        {
+          "name": "bar",
+          "what": "浅灰短线"
+        },
+        {
+          "name": "kicker",
+          "what": "小标 text",
+          "width_px": 1656,
+          "width_from": "封面文字框 11.5 英寸",
+          "chars_per_line": 55
+        },
+        {
+          "name": "title",
+          "what": "页面 title",
+          "width_px": 1656,
+          "width_from": "同上",
+          "chars_per_line": 16
+        },
+        {
+          "name": "sub",
+          "what": "副标题 text",
+          "width_px": 1656,
+          "width_from": "同上",
+          "chars_per_line": 41
+        },
+        {
+          "name": "more",
+          "what": "补充 text（show=handout）",
+          "width_px": 1656,
+          "width_from": "同上",
+          "chars_per_line": 51
+        }
+      ],
+      "repeat": "封面一个",
+      "grows": "主张最多两行",
+      "capacity": {
+        "max": 2,
+        "comfortable": 1,
+        "unit": "行主张"
+      },
+      "from_pages": [
+        1
+      ],
+      "usage": "无",
+      "native_notes": "每段一个文本框",
+      "css": true
+    },
+    {
+      "name": "coverfoot",
+      "class": "c-coverfoot",
+      "what_for": "封面左下署名、右下数据期",
+      "deck": "署名 text；口径 text",
+      "parts": [
+        {
+          "name": "byline",
+          "what": "署名 text",
+          "width_px": 1008,
+          "width_from": "左下框 7.0 英寸",
+          "chars_per_line": 42
+        },
+        {
+          "name": "basis",
+          "what": "口径 text（数据期）",
+          "width_px": 720,
+          "width_from": "右下框 5.0 英寸",
+          "chars_per_line": 30
+        }
+      ],
+      "repeat": "封面一组",
+      "grows": "不折行",
+      "capacity": {
+        "max": 2,
+        "comfortable": 2,
+        "unit": "段"
+      },
+      "from_pages": [
+        1
+      ],
+      "usage": "无",
+      "native_notes": "两个文本框",
+      "css": true
+    },
+    {
+      "name": "section",
+      "class": "c-section",
+      "what_for": "章节页：章号（44 灰）、通栏细线、章名（44 粗白）、一句话",
+      "deck": "章节 no / title / text",
+      "parts": [
+        {
+          "name": "no",
+          "what": "章节 no",
+          "width_px": 1656,
+          "width_from": "文字框 11.5 英寸",
+          "chars_per_line": 18
+        },
+        {
+          "name": "rule",
+          "what": "通栏细线"
+        },
+        {
+          "name": "title",
+          "what": "章节 title",
+          "width_px": 1656,
+          "width_from": "同上",
+          "chars_per_line": 18
+        },
+        {
+          "name": "text",
+          "what": "章节 text",
+          "width_px": 1656,
+          "width_from": "同上",
+          "chars_per_line": 41
+        }
+      ],
+      "repeat": "章节页一个",
+      "grows": "章名最多两行",
+      "capacity": {
+        "max": 2,
+        "comfortable": 1,
+        "unit": "行"
+      },
+      "from_pages": [
+        3
+      ],
+      "usage": "无",
+      "native_notes": "每段一个文本框",
+      "css": true
+    },
+    {
+      "name": "statement",
+      "class": "c-statement",
+      "what_for": "结论大字：引子（28 灰）+ 一句结论（96 粗）",
+      "deck": "结论 lead / text",
+      "parts": [
+        {
+          "name": "lead",
+          "what": "结论 lead",
+          "width_px": 1776,
+          "width_from": "左右边距之间",
+          "chars_per_line": 31
+        },
+        {
+          "name": "text",
+          "what": "结论 text",
+          "width_px": 1776,
+          "width_from": "同上",
+          "chars_per_line": 9
+        }
+      ],
+      "repeat": "一页一个",
+      "grows": "一行 ≤ 8 字；长了换 72 磅两行",
+      "capacity": {
+        "max": 2,
+        "comfortable": 1,
+        "unit": "行"
+      },
+      "from_pages": [
+        4
+      ],
+      "usage": "无",
+      "native_notes": "两个文本框",
+      "css": true
+    },
+    {
+      "name": "timeline",
+      "class": "c-timeline",
+      "what_for": "时间线：一根灰轴上几个节点",
+      "deck": "节点 items",
+      "parts": [],
+      "repeat": "一页一个",
+      "grows": "节点多了变窄",
+      "capacity": {
+        "max": 5,
+        "comfortable": 4,
+        "unit": "个节点"
+      },
+      "from_pages": [
+        7
+      ],
+      "usage": "无",
+      "native_notes": "轴是一根线",
+      "css": true
+    },
+    {
+      "name": "node",
+      "class": "c-node",
+      "what_for": "时间线的一个节点：季度字、圆点（正在讲的实心蓝）、阶段名、说明",
+      "deck": "节点 items（when / tag / text / hero）",
+      "parts": [
+        {
+          "name": "when",
+          "what": "节点 when",
+          "width_px": 400.8,
+          "width_from": "一格 2.78 英寸（四等分减 0.3 英寸间距）",
+          "chars_per_line": 11
+        },
+        {
+          "name": "dot",
+          "what": "圆点"
+        },
+        {
+          "name": "tag",
+          "what": "节点 tag",
+          "width_px": 400.8,
+          "width_from": "同上",
+          "chars_per_line": 9
+        },
+        {
+          "name": "text",
+          "what": "节点 text",
+          "width_px": 400.8,
+          "width_from": "同上",
+          "chars_per_line": 12
+        }
+      ],
+      "repeat": "一个节点一格",
+      "grows": "说明两行内",
+      "capacity": {
+        "max": 5,
+        "comfortable": 4,
+        "unit": "个"
+      },
+      "from_pages": [
+        7
+      ],
+      "usage": "无",
+      "native_notes": "圆是椭圆形状；每格一组",
+      "css": true
+    },
+    {
+      "name": "quote",
+      "class": "c-quote",
+      "what_for": "引语：左边标签「原话」，右边引语（36，固定 54 磅行距，引号和正文一起排在正文栏里，不悬挂），下面出处",
+      "deck": "引语 text / source",
+      "parts": [
+        {
+          "name": "label",
+          "what": "白名单「原话」",
+          "width_px": 216,
+          "width_from": "标签栏",
+          "chars_per_line": 8
+        },
+        {
+          "name": "text",
+          "what": "引语 text",
+          "width_px": 1560,
+          "width_from": "正文栏",
+          "chars_per_line": 21
+        },
+        {
+          "name": "source",
+          "what": "引语 source",
+          "width_px": 1560,
+          "width_from": "正文栏",
+          "chars_per_line": 48
+        }
+      ],
+      "repeat": "一页一个",
+      "grows": "两行内",
+      "capacity": {
+        "max": 2,
+        "comfortable": 2,
+        "unit": "行"
+      },
+      "from_pages": [
+        10
+      ],
+      "usage": "无",
+      "native_notes": "三个文本框",
+      "css": true,
+      "fixed_text": [
+        "原话"
+      ]
+    },
+    {
+      "name": "table",
+      "class": "c-table",
+      "what_for": "原生表格：表头 12 粗灰字，表头上下、表尾 Ink 线，行间细线，隔行浅灰；状态栏放最前，记号和字一起出现",
+      "deck": "表 header / rows / status；待核 items；假设 items",
+      "parts": [],
+      "repeat": "一页一张（待核页左右两张，不铺隔行灰）",
+      "grows": "行多了拆页",
+      "capacity": {
+        "max": 6,
+        "comfortable": 5,
+        "unit": "行"
+      },
+      "from_pages": [
+        9,
+        12
+      ],
+      "usage": "无",
+      "native_notes": "原生表格；● ■ 记号是单独一段 mark",
+      "css": true,
+      "fixed_text": [
+        "数字",
+        "说明",
+        "我替你假设了这些："
+      ]
+    },
+    {
+      "name": "plan",
+      "class": "c-plan",
+      "what_for": "计划：时间 / 做什么 / 负责，线 + 字拼（每一行能单独点出来），隔行浅灰",
+      "deck": "计划 items",
+      "parts": [
+        {
+          "name": "when",
+          "what": "计划 when",
+          "width_px": 221.8,
+          "width_from": "时间栏 1.7 英寸减内边距",
+          "chars_per_line": 6
+        },
+        {
+          "name": "text",
+          "what": "计划 text",
+          "width_px": 1531,
+          "width_from": "通栏减时间栏",
+          "chars_per_line": 47
+        }
+      ],
+      "repeat": "一件事一行",
+      "grows": "负责人整栏都空就去掉这一栏",
+      "capacity": {
+        "max": 5,
+        "comfortable": 4,
+        "unit": "条"
+      },
+      "from_pages": [
+        11
+      ],
+      "usage": "无",
+      "native_notes": "每行一组",
+      "css": true,
+      "fixed_text": [
+        "时间",
+        "做什么",
+        "负责"
+      ]
+    },
+    {
+      "name": "chartbox",
+      "class": "c-chartbox",
+      "what_for": "原生图表占位盒子（预览用形状画，转换器照 chart 参数画原生图表）",
+      "deck": "图表块",
+      "parts": [
+        {
+          "name": "chart",
+          "what": "图表 JSON"
+        }
+      ],
+      "repeat": "一页一张",
+      "grows": "跟着内容区变高变矮",
+      "capacity": {
+        "max": 12,
+        "comfortable": 12,
+        "unit": "个类目"
+      },
+      "from_pages": [
+        8
+      ],
+      "usage": "无",
+      "native_notes": "data-native=chart",
+      "css": true
+    },
+    {
+      "name": "chartnote",
+      "class": "c-chartnote",
+      "what_for": "图表注释：只注释一处，粗蓝，放在那个点正上方",
+      "deck": "图表 note",
+      "parts": [
+        {
+          "name": "note",
+          "what": "图表 note",
+          "width_px": 504,
+          "width_from": "注释框 3.5 英寸",
+          "chars_per_line": 21
+        }
+      ],
+      "repeat": "一张图一个",
+      "grows": "不折行",
+      "capacity": {
+        "max": 1,
+        "comfortable": 1,
+        "unit": "处"
+      },
+      "from_pages": [
+        8
+      ],
+      "usage": "无",
+      "native_notes": "文本框；蓝只给 key 那个块",
+      "css": true
+    },
+    {
+      "name": "figure",
+      "class": "c-figure",
+      "what_for": "图片当证据：裁到证据本身，方角、不加框",
+      "deck": "图 image（图注写在口径行）",
+      "parts": [
+        {
+          "name": "image",
+          "what": "图片"
+        }
+      ],
+      "repeat": "一页一张（两张并排各占一半）",
+      "grows": "按比例放进内容区",
+      "capacity": {
+        "max": 2,
+        "comfortable": 1,
+        "unit": "张"
+      },
+      "from_pages": [
+        8
+      ],
+      "usage": "无",
+      "native_notes": "图片",
+      "css": true
+    },
+    {
+      "name": "pairs",
+      "class": "c-pairs",
+      "what_for": "两栏对照：问题 → 做法，线 + 字拼，隔行浅灰；正在讲的那件做法蓝",
+      "deck": "问题 text、做法 text",
+      "parts": [
+        {
+          "name": "head",
+          "what": "白名单「问题」「做法」",
+          "width_px": 832.6,
+          "width_from": "（通栏 − 箭头栏）÷ 2 − 内边距",
+          "chars_per_line": 34
+        },
+        {
+          "name": "from",
+          "what": "问题 text",
+          "width_px": 832.6,
+          "width_from": "同上",
+          "chars_per_line": 26
+        },
+        {
+          "name": "arrow",
+          "what": "箭头 mark",
+          "width_px": 64.8,
+          "width_from": "箭头栏 0.45 英寸",
+          "chars_per_line": 2
+        },
+        {
+          "name": "to",
+          "what": "做法 text",
+          "width_px": 832.6,
+          "width_from": "同上",
+          "chars_per_line": 26
+        }
+      ],
+      "repeat": "一对一行",
+      "grows": "每格两行内",
+      "capacity": {
+        "max": 5,
+        "comfortable": 3,
+        "unit": "对"
+      },
+      "from_pages": [
+        9,
+        11
+      ],
+      "usage": "无",
+      "native_notes": "每行一组",
+      "css": true,
+      "fixed_text": [
+        "问题",
+        "做法"
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "file": "samples/p01.html",
+      "from_pages": [
+        1
+      ],
+      "hint": [
+        "标题页"
+      ],
+      "what_for": "深色整版封面",
+      "components": [
+        "body",
+        "cover",
+        "coverfoot",
+        "dark"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "副标题放在封面主张下方，数据期在右下角。"
+    },
+    {
+      "file": "samples/p02.html",
+      "from_pages": [
+        2
+      ],
+      "hint": [
+        "目录"
+      ],
+      "what_for": "目录：编号、章名：一句话，上下 Ink 线",
+      "components": [
+        "body",
+        "footer",
+        "heading",
+        "pagerule",
+        "runhead",
+        "toc",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "通栏排目录，章号和章名对齐。"
+    },
+    {
+      "file": "samples/p03.html",
+      "from_pages": [
+        3
+      ],
+      "hint": [
+        "章节"
+      ],
+      "what_for": "深色章节页",
+      "components": [
+        "body",
+        "dark",
+        "section"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "深色底上用细线分隔章号与章名。"
+    },
+    {
+      "file": "samples/p04.html",
+      "from_pages": [
+        4
+      ],
+      "hint": [
+        "结论大字"
+      ],
+      "what_for": "引子 + 96 磅结论",
+      "components": [
+        "body",
+        "chapter",
+        "footer",
+        "pagerule",
+        "runhead",
+        "statement",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "引子和结论沿正文栏左边对齐。"
+    },
+    {
+      "file": "samples/p05.html",
+      "from_pages": [
+        5
+      ],
+      "hint": [
+        "数字"
+      ],
+      "what_for": "主角从多少到多少 + 记分卡 + 原因行",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "hero",
+        "pagerule",
+        "runhead",
+        "score",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "主角数和记分卡并列，下方列明对照口径。"
+    },
+    {
+      "file": "samples/p06.html",
+      "from_pages": [
+        6
+      ],
+      "hint": [
+        "对比"
+      ],
+      "what_for": "主角 + 对比表",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "hero",
+        "pagerule",
+        "runhead",
+        "score",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "表头保留对比项名称，如「改版前」与「改版后」。"
+    },
+    {
+      "file": "samples/p07.html",
+      "from_pages": [
+        7
+      ],
+      "hint": [
+        "先后"
+      ],
+      "what_for": "时间线 + 要点",
+      "components": [
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "node",
+        "pagerule",
+        "runhead",
+        "timeline",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "时间线下的原因行可放一条要点。"
+    },
+    {
+      "file": "samples/p08.html",
+      "from_pages": [
+        8
+      ],
+      "hint": [
+        "图表"
+      ],
+      "what_for": "折线 + 参照虚线 + 一处注释 + 原因行",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "chartbox",
+        "chartnote",
+        "footer",
+        "heading",
+        "pagerule",
+        "runhead",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "折线用蓝色突出重点，参照值走灰色虚线，导出保留原生图表。"
+    },
+    {
+      "file": "samples/p09.html",
+      "from_pages": [
+        9
+      ],
+      "hint": [
+        "表格"
+      ],
+      "what_for": "实验表：状态栏最前、● ■ 记号",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "pagerule",
+        "runhead",
+        "table",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "口径行集中列出状态图例。"
+    },
+    {
+      "file": "samples/p10.html",
+      "from_pages": [
+        10
+      ],
+      "hint": [
+        "举例"
+      ],
+      "what_for": "左标签「原话」+ 引语 + 出处",
+      "components": [
+        "body",
+        "chapter",
+        "footer",
+        "pagerule",
+        "quote",
+        "runhead"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "引号与正文同栏排版，出处紧随引语。"
+    },
+    {
+      "file": "samples/p11.html",
+      "from_pages": [
+        6
+      ],
+      "hint": [
+        "看图"
+      ],
+      "what_for": "口径行写图是什么，图放内容区",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "figure",
+        "footer",
+        "heading",
+        "pagerule",
+        "runhead",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "图片按证据主体裁切，口径行说明图片内容。"
+    },
+    {
+      "file": "samples/p12.html",
+      "from_pages": [
+        2
+      ],
+      "hint": [
+        "并列"
+      ],
+      "what_for": "照目录页的行排，结论 + 说明",
+      "components": [
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "pagerule",
+        "runhead",
+        "toc",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "有编号时排在行首，无编号时只放结论和说明。"
+    },
+    {
+      "file": "samples/p13.html",
+      "from_pages": [
+        11
+      ],
+      "hint": [
+        "结尾"
+      ],
+      "what_for": "计划：时间 / 做什么",
+      "components": [
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "pagerule",
+        "plan",
+        "runhead",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "负责人整栏为空时省去这一栏。"
+    },
+    {
+      "file": "samples/p14.html",
+      "from_pages": [
+        12
+      ],
+      "hint": [
+        "待核"
+      ],
+      "what_for": "待核表 + 假设表，竖线分两栏",
+      "components": [
+        "body",
+        "footer",
+        "heading",
+        "pagerule",
+        "runhead",
+        "table"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "待核数字与假设分别放在竖线两侧。"
+    },
+    {
+      "file": "samples/p15.html",
+      "from_pages": [
+        5
+      ],
+      "hint": [
+        "概述"
+      ],
+      "what_for": "标题 + 口径行 + 一段话 + 要点",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "pagerule",
+        "runhead",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "概述沿标签栏与正文栏排版。"
+    },
+    {
+      "file": "samples/p16.html",
+      "from_pages": [
+        9,
+        11
+      ],
+      "hint": [
+        "问题 → 解法"
+      ],
+      "what_for": "两栏对照表 + 要点",
+      "components": [
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "pagerule",
+        "pairs",
+        "runhead",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "两栏表沿用记分卡的线条和隔行底色。"
+    },
+    {
+      "file": "samples/p17.html",
+      "from_pages": [
+        5
+      ],
+      "hint": [
+        "因果",
+        "数字"
+      ],
+      "what_for": "主角 + 记分卡 + 原因行",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "hero",
+        "pagerule",
+        "runhead",
+        "score",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "主角与中间指标沿用数字页的排法。"
+    },
+    {
+      "file": "samples/p18.html",
+      "from_pages": [
+        5
+      ],
+      "hint": [
+        "结果配做法",
+        "数字"
+      ],
+      "what_for": "主角 + 「主要靠」几件做法",
+      "components": [
+        "basis",
+        "body",
+        "chapter",
+        "footer",
+        "heading",
+        "hero",
+        "pagerule",
+        "runhead",
+        "score",
+        "why"
+      ],
+      "usage": "用法见本包组件说明。",
+      "fidelity": "近似",
+      "gaps": "主角占左栏，右栏每行列一件做法。"
+    }
+  ],
+  "conflicts": [],
+  "checks": {
+    "contrast": [
+      {
+        "foreground": "text_1",
+        "background": "bg",
+        "size_role": "footnote",
+        "ratio": 14.6287,
+        "where": "标题、正文、数字、书眉章名（最小 10.5 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "text_1",
+        "background": "surface",
+        "size_role": "body",
+        "ratio": 13.5033,
+        "where": "表格隔行浅灰底上的字（最小 15 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "text_2",
+        "background": "bg",
+        "size_role": "caption",
+        "ratio": 7.5777,
+        "where": "口径行、引子、说明、出处（最小 12 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "text_3",
+        "background": "bg",
+        "size_role": "footnote",
+        "ratio": 5.7361,
+        "where": "书眉、出处、页码、旧数、编号（最小 10 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "text_3",
+        "background": "surface",
+        "size_role": "body",
+        "ratio": 5.2948,
+        "where": "记分卡隔行里的「—」（16 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "accent",
+        "background": "bg",
+        "size_role": "caption",
+        "ratio": 5.4198,
+        "where": "正在讲的那个指标：新数、走势图注释（最小 12 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "good",
+        "background": "bg",
+        "size_role": "caption",
+        "ratio": 4.9992,
+        "where": "● 有效（最小 12 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "good",
+        "background": "surface",
+        "size_role": "body",
+        "ratio": 4.6146,
+        "where": "隔行底上的 ● 有效（15 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "bad",
+        "background": "bg",
+        "size_role": "caption",
+        "ratio": 6.055,
+        "where": "■ 无效（最小 12 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "bad",
+        "background": "surface",
+        "size_role": "body",
+        "ratio": 5.5891,
+        "where": "隔行底上的 ■ 无效（15 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "on_accent",
+        "background": "accent",
+        "size_role": "label",
+        "ratio": 5.4198,
+        "where": "压在 Focus 蓝上的白字（样张没用到，配色自查）",
+        "used_in_sample": false
+      }
+    ],
+    "contrast_custom": [
+      {
+        "foreground": "on_dark",
+        "background": "bg_dark",
+        "size_role": "display",
+        "ratio": 14.6287,
+        "where": "封面主张、章节页章名的白字（最小 44 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "on_dark_2",
+        "background": "bg_dark",
+        "size_role": "body",
+        "ratio": 9.853,
+        "where": "封面报告名和结果行、章节页一句话（最小 15 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "on_dark_3",
+        "background": "bg_dark",
+        "size_role": "caption",
+        "ratio": 5.7053,
+        "where": "署名、数据期、章号（最小 12 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "warn_text",
+        "background": "bg",
+        "size_role": "caption",
+        "ratio": 4.9407,
+        "where": "▲ 后面的「待定」「待核」（最小 12 磅）",
+        "used_in_sample": true
+      },
+      {
+        "foreground": "warn_text",
+        "background": "surface",
+        "size_role": "body",
+        "ratio": 4.5606,
+        "where": "隔行底上的「待定」（16 磅）",
+        "used_in_sample": true
+      }
+    ],
+    "contrast_custom_note": "这几个是这套自己加的颜色角色（深色整版上的三级字、加深的关注黄），规格里没有，校验器不收，单列；比值照同一个公式算",
+    "contrast_nontext": [
+      {
+        "what": "▲ 记号（关注黄 warn）",
+        "color": "B7791F",
+        "background": "bg",
+        "ratio": 3.6407,
+        "need": 3.0,
+        "note": "记号是图形，按 3:1；跟着的字用 warn_text"
+      },
+      {
+        "what": "▲ 记号（关注黄 warn）",
+        "color": "B7791F",
+        "background": "surface",
+        "ratio": 3.3606,
+        "need": 3.0,
+        "note": "隔行底上的 ▲"
+      },
+      {
+        "what": "去年虚线",
+        "color": "94A3B8",
+        "background": "bg",
+        "ratio": 2.564,
+        "note": "参照线，口径行里写明「虚线：去年 31%」"
+      },
+      {
+        "what": "页眉页脚细线 hair",
+        "color": "CBD5E1",
+        "background": "bg",
+        "ratio": 1.4847,
+        "note": "只当分隔，不承载信息"
+      }
+    ],
+    "contrast_rule": "小于 24 磅的字 ≥ 4.5，大字 ≥ 3（size_role 是这一组里最小那行字的字号角色）；▲ 记号、虚线、细线是图形，按 3:1 或只当底纹",
+    "min_font_pt": {
+      "measured": 10,
+      "floor": 10,
+      "role": "footnote（出处、页码）"
+    },
+    "roles_confirmed_by_user": "skipped",
+    "roles_note": "内置风格，使用随包声明的角色。",
+    "text_layer": {
+      "has_text_layer": true,
+      "method": "读取样张中可编辑的文本框和表格。",
+      "conclusion": "有文字层"
+    },
+    "rendered_with": "用无头浏览器渲染 HTML 样张。"
+  },
+  "provenance": {
+    "id": "designed",
+    "name": "designed",
+    "origin": "designed",
+    "idea": "designed",
+    "fit": "designed",
+    "avoid": "designed",
+    "page": {
+      "width_in": "designed",
+      "height_in": "designed",
+      "safe_margin_in": "designed",
+      "regions": "designed",
+      "dark_pages": "designed",
+      "grid": "designed",
+      "rows_in": "designed",
+      "rows_note": "designed"
+    },
+    "color": "designed",
+    "color_note": "designed",
+    "font": "designed",
+    "fallback": "designed",
+    "fallback_note": "designed",
+    "size_pt": "designed",
+    "size_note": "designed",
+    "floor_pt": "designed",
+    "line_height": "converted:倍数行距乘以单倍行高与字号的比值 1.211，固定磅数直接保留。",
+    "line_height_note": "designed",
+    "shape": "designed",
+    "motif": "designed",
+    "decor": "designed",
+    "decor_note": "designed",
+    "semantics": "designed",
+    "rules": "designed",
+    "motion": "designed",
+    "fixed_text": "designed",
+    "limits": "designed",
+    "chart": "designed",
+    "components": "designed",
+    "samples": "designed",
+    "conflicts": "designed",
+    "checks": "measured:按文字与底色的相对亮度计算对比度，并核对样张字号。"
+  }
+}

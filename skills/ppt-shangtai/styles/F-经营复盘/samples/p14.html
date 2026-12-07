@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p14</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.todo { left: 0; top: var(--f-ct); width: 1058.4px; --f-cell-h: 95px; }
+.todo col.c0 { width: 396px; }
+.vline { left: calc(1173.6px - var(--m-left)); top: var(--f-ct); height: 380.2px; width: var(--w-hair); background-color: var(--c-hair); }
+.asm { left: calc(1216.8px - var(--m-left)); top: var(--f-ct); width: 631.2px; --f-cell-h: 95px; }
+</style>
+</head>
+<body>
+<!-- 待核：一根竖线分两栏、不加容器；左栏表（数字 / 说明），右栏单列表「我替你假设了这些：」，两张表从同一高度起，不铺隔行灰。 -->
+<main class="slide" data-page="p14">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <i class="c-pagerule is-head" data-part="rule"></i><i class="c-pagerule is-foot" data-part="rule"></i>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source"></div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">14</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">这些数字还没找到出处，没有放进 PPT</h1></header>
+    <section class="c-body" data-area="body">
+      <table class="c-table is-plain todo" data-el="todo">
+        <colgroup><col class="c0"><col></colgroup>
+        <tr><th data-field="fixed" data-role="label">数字</th><th data-field="fixed" data-role="label">说明</th></tr>
+        <tr><td data-field="items.0.text" data-role="body">客户满意度 95%</td><td data-field="items.0.why" data-role="body">口述，周报里没找到</td></tr>
+        <tr><td data-field="items.1.text" data-role="body">节省人力约 30%</td><td data-field="items.1.why" data-role="body">口述，没有原始数据</td></tr>
+      </table>
+      <i class="vline"></i>
+      <table class="c-table is-plain asm" data-el="asm">
+        <tr><th data-field="fixed" data-role="label">我替你假设了这些：</th></tr>
+        <tr><td data-field="items.0" data-role="body">听众是部门负责人和 HR</td></tr>
+        <tr><td data-field="items.1" data-role="body">时长 15 分钟</td></tr>
+        <tr><td data-field="items.2" data-role="body">和去年比只做了有数的两项</td></tr>
+      </table>
+    </section>
+  </div>
+</main>
+</body>
+</html>

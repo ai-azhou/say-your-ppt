@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p06</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.main { left: 0; top: 0; width: var(--e-main-w); bottom: calc(var(--e-body-h) - 878.4px + var(--row-unit-line)); }
+.cmps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 43.2px; }
+.cmps .c-minichart { position: relative; }
+</style>
+</head>
+<body>
+<!-- 对比：每个指标一张小柱状图（原生），改版前灰、改版后深蓝，主角指标的改版后青绿；图间发丝线；右栏「要记住的」。 -->
+<main class="slide" data-page="p06">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <nav class="c-nav t-chrome" data-el="frame-nav" data-role="footnote"><span class="c-nav__item" data-part="item" data-field="frame">结果</span><span class="c-nav__item is-current" data-part="item" data-field="frame">过程<span class="c-nav__bar" data-part="bar-nav"></span></span><span class="c-nav__item" data-part="item" data-field="frame">数据</span><span class="c-nav__item" data-part="item" data-field="frame">明年</span></nav>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：新手引导看板，改版前后各取 4 周</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">6</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">新手引导从 7 步改成 3 步</h1><div class="c-heading__rule" data-part="rule"></div></header>
+    <section class="c-body" data-area="body">
+      <div class="c-mainstack main">
+        <div class="cmps c-mainstack__fill">
+        <div class="c-minichart" data-el="cmp.rows.0"><div class="c-unitline t-unit" data-part="caption"><b data-field="rows.0.label" data-role="label">步骤数</b></div><div class="c-minichart__chart c-chartbox" data-native="chart" data-part="chart"><script type="application/json">{"kind": "column", "label": "步骤数", "categories": ["改版前", "改版后"], "series": [{"name": "步骤数", "values": [7, 3]}], "value_labels": ["7", "3"], "highlight": [1]}</script><div class="c-chartbox__plot" style="margin:0 15.1px 0 14.1px"><div class="c-chartbox__col"><span class="c-chartbox__val">7</span><i class="c-chartbox__bar " style="width:97px;height:68.10%"></i></div><div class="c-chartbox__col"><span class="c-chartbox__val">3</span><i class="c-chartbox__bar is-hero" style="width:97px;height:29.19%"></i></div></div><div class="c-chartbox__cats" style="height:59.4px;padding-top:13px;margin:0 15.1px 0 14.1px"><span>改版前</span><span>改版后</span></div></div></div>
+        <div class="c-minichart" data-el="cmp.rows.1"><i class="c-minichart__rule" data-part="rule"></i><div class="c-unitline t-unit" data-part="caption"><b data-field="rows.1.label" data-role="label">首日完成率</b></div><div class="c-minichart__chart c-chartbox" data-native="chart" data-part="chart"><script type="application/json">{"kind": "column", "label": "首日完成率", "categories": ["改版前", "改版后"], "series": [{"name": "首日完成率", "values": [46, 71]}], "value_labels": ["46%", "71%"]}</script><div class="c-chartbox__plot" style="margin:0 15.1px 0 14.1px"><div class="c-chartbox__col"><span class="c-chartbox__val">46%</span><i class="c-chartbox__bar " style="width:97px;height:44.12%"></i></div><div class="c-chartbox__col"><span class="c-chartbox__val">71%</span><i class="c-chartbox__bar is-after" style="width:97px;height:68.10%"></i></div></div><div class="c-chartbox__cats" style="height:59.4px;padding-top:13px;margin:0 15.1px 0 14.1px"><span>改版前</span><span>改版后</span></div></div></div>
+        <div class="c-minichart" data-el="cmp.rows.2"><i class="c-minichart__rule" data-part="rule"></i><div class="c-unitline t-unit" data-part="caption"><b data-field="rows.2.label" data-role="label">平均用时</b></div><div class="c-minichart__chart c-chartbox" data-native="chart" data-part="chart"><script type="application/json">{"kind": "column", "label": "平均用时", "categories": ["改版前", "改版后"], "series": [{"name": "平均用时", "values": [12, 5]}], "value_labels": ["12 分钟", "5 分钟"]}</script><div class="c-chartbox__plot" style="margin:0 15.1px 0 14.1px"><div class="c-chartbox__col"><span class="c-chartbox__val">12 分钟</span><i class="c-chartbox__bar " style="width:97px;height:68.10%"></i></div><div class="c-chartbox__col"><span class="c-chartbox__val">5 分钟</span><i class="c-chartbox__bar is-after" style="width:97px;height:28.38%"></i></div></div><div class="c-chartbox__cats" style="height:59.4px;padding-top:13px;margin:0 15.1px 0 14.1px"><span>改版前</span><span>改版后</span></div></div></div>
+        </div>
+        <p class="c-handout" data-el="x1" data-field="text" data-role="body" data-show="handout">比较窗口为改版前后各 4 周。</p>
+      </div>
+      <aside class="c-panel" data-el="tk" style="left: var(--e-side-x); top: var(--e-ct); width: var(--e-side-w); height: calc(var(--e-panel-bottom) - var(--e-ct));"><div class="c-panel__bar" data-part="bar"></div><div class="c-panel__tag" data-part="tag" data-field="fixed" data-role="label">要记住的</div><p class="c-panel__point" data-part="point" data-field="text" data-role="body" data-keep-lines><span class="c-panel__para">改版后步骤更少、<br>首日完成率更高、<br>用时更短</span><span class="c-panel__para">新手引导改版，6 月上线</span></p></aside>
+    </section>
+  </div>
+</main>
+</body>
+</html>

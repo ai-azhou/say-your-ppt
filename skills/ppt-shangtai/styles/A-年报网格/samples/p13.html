@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p13 结尾 · 年报网格</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+</head>
+<body>
+<main class="slide" data-page="p13">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-page-frame">
+      <div class="c-page-frame__rule" data-part="rule"></div>
+      <div class="c-page-frame__no" data-part="chapter-no" data-el="hd-no" data-field="frame" data-role="footnote">04</div>
+      <div class="c-page-frame__chapter" data-part="chapter" data-el="hd-chapter" data-field="frame" data-role="footnote">明年</div>
+      <div class="c-page-frame__team" data-part="team" data-el="hd-team" data-field="frame" data-role="footnote">用户增长组</div>
+      <div class="c-page-frame__pno" data-part="page-no" data-el="pno" data-field="frame" data-auto="page-no" data-role="footnote">13</div>
+    </div>
+  </div>
+  <div data-layer="content">
+    <div class="l-title" data-area="title">
+      <div class="c-title c-title--plan" data-part="title" data-el="title" data-field="title" data-role="title">明年：把实验平台做成公共能力</div>
+    </div>
+    <div class="l-body c-year-axis" data-area="body" style="--axis-y:374.4px;">
+      <div data-el="plan" data-fact="F08" style="left:0; right:0; top:0; bottom:0;">
+        <div class="c-year-axis__axis" data-part="axis" style="width:calc(9 * var(--step));"></div>
+        <div class="c-year-axis__open" data-part="axis" style="left:calc(9 * var(--step)); right:0;"></div>
+        <div class="c-year-axis__tick" data-part="tick" style="left:1px;"></div>
+        <div class="c-year-axis__tick" data-part="tick" style="left:calc(3 * var(--step));"></div>
+        <div class="c-year-axis__tick" data-part="tick" style="left:calc(6 * var(--step));"></div>
+        <div class="c-year-axis__tick" data-part="tick" style="left:calc(9 * var(--step));"></div>
+        <div class="c-year-axis__tick c-year-axis__tick--open" data-part="tick" style="left:calc(100% - 1px);"></div>
+      </div>
+      <div class="c-year-axis__item" data-el="plan.items.0" style="left:calc(0 * var(--step)); top:0; height:100%;">
+        <div class="c-year-axis__when" data-part="when" data-field="items.0.when" data-role="number">Q1</div>
+        <div class="c-year-axis__desc"><div class="c-year-axis__plan" data-part="plan" data-field="items.0.text" data-role="body">开放给 5 个业务组</div></div>
+      </div>
+      <div class="c-year-axis__item" data-el="plan.items.1" style="left:calc(3 * var(--step)); top:0; height:100%;">
+        <div class="c-year-axis__when" data-part="when" data-field="items.1.when" data-role="number">Q2</div>
+        <div class="c-year-axis__desc"><div class="c-year-axis__plan" data-part="plan" data-field="items.1.text" data-role="body">实验结果自动进周报</div></div>
+      </div>
+      <div class="c-year-axis__item" data-el="plan.items.2" style="left:calc(6 * var(--step)); top:0; height:100%;">
+        <div class="c-year-axis__when" data-part="when" data-field="items.2.when" data-role="number">Q3</div>
+        <div class="c-year-axis__desc"><div class="c-year-axis__plan" data-part="plan" data-field="items.2.text" data-role="body">新人一周内能独立<br>上线一个实验</div></div>
+      </div>
+    </div>
+    <div class="c-handout-note c-handout-note--solo" data-part="text" data-el="x1" data-field="text" data-role="body" data-show="handout">按季度推进，先开放，再自动进周报，最后让新人能独立上线实验。</div>
+  </div>
+</main>
+</body>
+</html>

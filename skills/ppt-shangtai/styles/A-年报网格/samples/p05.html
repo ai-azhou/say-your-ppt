@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p05 数字 · 年报网格</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+</head>
+<body>
+<main class="slide" data-page="p05">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-page-frame">
+      <div class="c-page-frame__rule" data-part="rule"></div>
+      <div class="c-page-frame__no" data-part="chapter-no" data-el="hd-no" data-field="frame" data-role="footnote">01</div>
+      <div class="c-page-frame__chapter" data-part="chapter" data-el="hd-chapter" data-field="frame" data-role="footnote">结果</div>
+      <div class="c-page-frame__team" data-part="team" data-el="hd-team" data-field="frame" data-role="footnote">用户增长组</div>
+      <div class="c-page-frame__pno" data-part="page-no" data-el="pno" data-field="frame" data-auto="page-no" data-role="footnote">05</div>
+    </div>
+    <div class="c-source" data-area="footer">
+      <div class="c-source__text" data-part="source" data-el="source" data-field="source" data-role="footnote">数据：增长看板，2026 年 1–11 月</div>
+    </div>
+  </div>
+  <div data-layer="content">
+    <div class="l-title" data-area="title">
+      <div class="c-title" data-part="title" data-el="title" data-field="title" data-role="title">次月留存从 31% 提到 42%</div>
+    </div>
+    <div class="l-body" data-area="body">
+      <div class="c-figure c-figure--hero" data-el="n1" data-fact="F01" style="left:0; top:-45px; width:calc(8 * var(--step) - var(--grid-gutter));">
+        <div class="c-figure__value t-key" data-part="value" data-field="value" data-role="number-hero">42<span class="t-unit">%</span></div>
+        <div class="c-figure__label" data-part="label" data-field="label" data-role="label">次月留存</div>
+        <div class="c-figure__sub" data-part="sub"><span data-field="compare.label" data-role="label">去年</span> <span data-field="compare.value" data-role="label">31%</span></div>
+      </div>
+      <div class="c-figure__divider" data-el="kpi-rule" style="left:calc(8 * var(--step)); top:28.8px; bottom:0;"></div>
+      <div class="c-figure c-figure--side" data-el="n2" data-fact="F02" style="left:calc(8 * var(--step) + 36px); right:0; top:13.2px;">
+        <div class="c-figure__value" data-part="value" data-field="value" data-role="number">18</div>
+        <div class="c-figure__label" data-part="label" data-field="label" data-role="label">上线实验</div>
+        <div class="c-figure__sub" data-part="sub" data-field="sub" data-role="label">其中 11 个有效</div>
+      </div>
+      <div class="c-figure__rule" data-el="kpi-hair" style="left:calc(8 * var(--step) + 36px); right:0; top:331px;"></div>
+      <div class="c-figure c-figure--side" data-el="n3" data-fact="F03" style="left:calc(8 * var(--step) + 36px); right:0; top:351.3px;">
+        <div class="c-figure__value" data-part="value" data-field="value" data-role="number">3.2<span class="t-unit"> 万</span></div>
+        <div class="c-figure__label" data-part="label" data-field="label" data-role="label">新增付费用户</div>
+        <div class="c-figure__sub" data-part="sub" data-field="sub" data-role="label">全年累计</div>
+      </div>
+    </div>
+    <div class="c-handout-note" data-part="text" data-el="x1" data-field="text" data-role="body" data-show="handout">42% 是次月留存。3.2 万是全年累计新增付费用户。</div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,227 @@
+/* F 经营复盘 · 组件
+   每页位置固定：书眉 → 页眉细线 → 标题 → 口径行 → 内容 → 原因行 → 页脚细线 → 出处、页码。
+   页面只摆组件、定位置；颜色、字号、线粗都用 tokens.css 的变量，这套才有的尺寸写成 --f-*。 */
+
+/* ===== 栅格换算和版本字号 ===== */
+:root {
+  --f-body-w: calc(var(--page-w) - var(--m-left) - var(--m-right));        /* 通栏 12.333 英寸 */
+  --f-label-w: var(--grid-col);                                             /* 左边标签栏 1.45 英寸 */
+  --f-text-x: calc(var(--grid-col) + var(--grid-gutter));                   /* 正文栏左边（2.0 英寸），相对内容区 */
+  --f-area-top: var(--row-basis);                                           /* 内容区顶 = 口径行 */
+  --f-area-h: calc(var(--row-body-bottom) - var(--row-basis));
+  --f-ct: calc(var(--row-content-top) - var(--row-basis));                  /* 正文顶，相对内容区 */
+  --f-why: calc(var(--row-why-rule) - var(--row-basis));                    /* 原因行细线，相对内容区 */
+  --f-row-h: 109.4px;      /* 记分卡、对比表一行 0.76 英寸 */
+  --f-bar-w: 7.2px;        /* 正在讲的那一行左边的蓝条 0.05 英寸 */
+  --f-bar-gap: 10.08px;    /* 蓝条离表格左边 0.07 英寸 */
+
+  /* 发给领导版（样张）的字号；上台版在下面那段抬到下限 */
+  --f-body-size: var(--s-body);
+  --f-table: var(--s-table);
+  --f-head: var(--s-head);
+  --f-label-size: var(--s-label);
+  --f-basis: var(--s-basis);
+  --f-period: var(--s-period);
+  --f-evidence: var(--s-evidence);
+  --f-byline: var(--s-byline);
+  --f-reason: var(--s-reason);
+  --f-chart-note: var(--s-note);
+}
+body[data-variant="stage"] {
+  --f-body-size: var(--s-body-min-stage);
+  --f-table: var(--s-body-min-stage);
+  --f-head: var(--s-label-min-stage);
+  --f-label-size: var(--s-label-min-stage);
+  --f-basis: var(--s-label-min-stage);
+  --f-period: var(--s-label-min-stage);
+  --f-evidence: 24px;
+  --f-byline: 28px;
+  --f-reason: var(--s-body-min-stage);
+  --f-chart-note: var(--s-label-min-stage);
+}
+
+/* ===== 共用文字样式 ===== */
+.t-chrome { font-family: var(--f-body); font-size: var(--s-running-head); line-height: var(--lh-single); color: var(--c-text-3); white-space: nowrap; }
+.t-foot { font-family: var(--f-body); font-size: var(--s-footnote); line-height: var(--lh-single); color: var(--c-text-3); }
+.t-head { font-family: var(--f-label); font-weight: 700; font-size: var(--f-head); line-height: var(--lh-single); color: var(--c-text-2); }
+.t-tag { font-family: var(--f-label); font-weight: 700; font-size: var(--f-label-size); line-height: var(--lh-single); color: var(--c-text-1); }
+.t-num { font-family: var(--f-number-table); }
+.t-old { color: var(--c-text-3); }
+.t-hero { color: var(--c-accent); font-weight: 700; }
+.t-good { color: var(--c-good); font-weight: 700; }
+.t-bad { color: var(--c-bad); font-weight: 700; }
+.t-warn { color: var(--c-warn); font-weight: 700; }
+.t-b { font-weight: 700; }
+
+/* ===== 页框：书眉、本页章名、页眉页脚两条细线、出处、页码（frame 层） ===== */
+.c-runhead { position: absolute; left: var(--m-left); top: var(--row-running-head); width: 1152px; }
+.c-chapter { position: absolute; right: var(--m-right); top: var(--row-running-head); font-weight: 700; color: var(--c-text-1); }
+.c-pagerule { position: absolute; left: var(--m-left); right: var(--m-right); height: var(--w-hair); background-color: var(--c-hair); }
+.c-pagerule.is-head { top: var(--row-head-rule); }
+.c-pagerule.is-foot { top: var(--row-foot-rule); }
+.c-footer { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-footer); height: 34.6px;
+  display: flex; justify-content: space-between; align-items: flex-start; }
+.c-footer__source { flex: 1; min-width: 0; padding-right: 216px; }
+.c-footer__folio { width: 180px; text-align: right; white-space: nowrap; font-family: var(--f-number-table); }
+
+/* ===== 标题区：标题写结果和方向，顶对齐 ===== */
+.c-heading { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-title); }
+.c-heading__title { font-family: var(--f-title); font-weight: 700; font-size: var(--s-title); line-height: var(--lh-title); color: var(--c-text-1); }
+
+/* ===== 内容区 ===== */
+.c-body { position: absolute; left: var(--m-left); top: var(--f-area-top); width: var(--f-body-w); height: var(--f-area-h); }
+.c-body > * { position: absolute; }
+
+/* ===== 口径行：和谁比、数据期；前半句 text_2，后半句 text_3 ===== */
+.c-basis { left: 0; right: 0; top: 0; font-size: var(--f-basis); line-height: var(--lh-single); color: var(--c-text-2); white-space: nowrap; }
+.c-basis__rest { color: var(--c-text-3); }
+
+/* ===== 原因行：细线；左边标签（原因 / 要点 / 说明）和依据，右边正文（材料原句，第一段粗） ===== */
+.c-why { left: 0; right: 0; border-top: var(--w-hair) solid var(--c-hair); display: grid;
+  grid-template-columns: var(--f-text-x) minmax(0, 1fr); padding-top: 23px; }
+.c-why + .c-why { border-top: 0; padding-top: 20.2px; }
+.c-why__label { padding-top: 2.9px; font-family: var(--f-label); font-weight: 700; font-size: var(--f-label-size); line-height: var(--lh-single);
+  color: var(--c-text-1); }
+.c-why__evidence { display: block; margin-top: 14.4px; font-family: var(--f-body); font-weight: 400;
+  font-size: var(--f-evidence); line-height: 1.45; color: var(--c-text-3); }
+.c-why__evidence > span { display: inline-block; white-space: nowrap; }
+.c-why__text { font-size: var(--f-reason); line-height: var(--lh-reason); color: var(--c-text-1); }
+.c-why__text.is-dim { color: var(--c-text-2); }
+.c-why__lead { font-weight: 700; }
+
+/* ===== 主角「从多少到多少」：指标名，旧数（36 灰）→ 新数（80 粗蓝）同一条基线，下面一行注记 ===== */
+.c-hero { display: flex; flex-direction: column; }
+.c-hero__name { font-family: var(--f-label); font-weight: 700; font-size: var(--s-name); line-height: var(--lh-single); color: var(--c-text-1); }
+.c-hero__line { display: flex; align-items: baseline; margin-top: 69.2px; white-space: nowrap; }
+.c-hero__old { font-family: var(--f-number); font-weight: 400; font-size: var(--s-hero-old); line-height: var(--lh-number); color: var(--c-text-3); }
+.c-hero__arrow { font-size: var(--s-hero-arrow); line-height: var(--lh-number); color: var(--c-text-3); margin: 0 45px 0 46px; }
+.c-hero__new { font-family: var(--f-number); font-weight: 700; font-size: var(--s-number-hero); line-height: var(--lh-number); color: var(--c-accent); }
+.c-hero__caption { margin-top: 8.3px; font-size: var(--f-period); line-height: var(--lh-single); color: var(--c-text-3); white-space: nowrap; }
+
+/* ===== 记分卡 / 对比表：线 + 字拼的表（每一行能单独点出来）。表头上下、表尾 1 磅 Ink 线，行间细线，隔行浅灰；
+   正在讲的那一行左边一根蓝条，新数蓝 ===== */
+.c-score__row { position: absolute; display: grid; grid-template-columns: var(--f-score-cols); align-items: center;
+  height: var(--f-row-h); border-bottom: 1px solid var(--c-hair); }
+.c-score__row > * { padding: 0 11.5px; min-width: 0; }
+.c-score__row.is-head { border-top: 2px solid var(--c-rule); border-bottom: 2px solid var(--c-rule); }
+.c-score__row.is-band { background-color: var(--c-surface); }
+.c-score__row.is-last { border-bottom: 2px solid var(--c-rule); }
+.c-score__cell { font-size: var(--f-body-size); line-height: var(--lh-single); color: var(--c-text-1); white-space: nowrap; }
+.c-score__cell.is-name { font-weight: 400; }
+.c-score__row.is-focus .c-score__cell.is-name { font-weight: 700; }
+.c-score__cell.is-num { font-family: var(--f-number-table); text-align: right; }
+.c-score__cell.is-note { padding-left: 64.8px; white-space: normal; }
+.c-score__cell.is-missing { color: var(--c-text-3); }
+.c-score__head { font-family: var(--f-label); font-weight: 700; font-size: var(--f-head); line-height: var(--lh-single); color: var(--c-text-2); white-space: nowrap; }
+.c-score__head.is-num { text-align: right; }
+.c-score__head.is-note { padding-left: 64.8px; }
+.c-score__bar { position: absolute; left: calc(-1 * var(--f-bar-gap)); top: 0; bottom: 0; width: var(--f-bar-w); background-color: var(--c-accent); padding: 0; }
+
+/* ===== 目录：编号（灰，等宽数字）、章名（粗）、冒号、一句话；上下 Ink 线，行间细线 ===== */
+.c-toc { display: flex; flex-direction: column; border-top: 2px solid var(--c-rule); border-bottom: 2px solid var(--c-rule); }
+.c-toc__row { flex: 1 1 0; display: grid; grid-template-columns: var(--f-toc-no, 108px) minmax(0, 1fr); align-items: center;
+  border-bottom: var(--w-hair) solid var(--c-hair); }
+.c-toc__row:last-child { border-bottom: 0; }
+.c-toc__no { font-family: var(--f-number-table); font-weight: 700; font-size: var(--s-agenda-no); line-height: var(--lh-single); color: var(--c-text-3); }
+.c-toc__text { font-size: var(--s-agenda); line-height: var(--lh-single); color: var(--c-text-1); }
+.c-toc__name { font-family: var(--f-label); font-weight: 700; }
+
+/* ===== 深色整版：封面、章节页 ===== */
+.c-dark { position: absolute; inset: 0; background-color: var(--c-bg-dark); }
+.c-cover { display: flex; flex-direction: column; }
+.c-cover__bar { width: 86.4px; height: 6.5px; background-color: var(--c-on-dark-3); }
+.c-cover__kicker { margin-top: 29.5px; font-family: var(--f-label); font-weight: 700; font-size: var(--s-cover-kicker); line-height: var(--lh-single); color: var(--c-on-dark-2); }
+.c-cover__title { margin-top: 19.1px; font-family: var(--f-title); font-weight: 700; font-size: var(--s-display); line-height: var(--lh-title); color: var(--c-on-dark); }
+.c-cover__sub { margin-top: 37.4px; font-size: var(--s-subtitle); line-height: var(--lh-single); color: var(--c-on-dark-2); }
+.c-cover__more { margin-top: 36px; font-size: var(--f-body-size); line-height: var(--lh-body); color: var(--c-on-dark-2); }
+.c-coverfoot { font-size: var(--f-byline); line-height: var(--lh-single); color: var(--c-on-dark-3); white-space: nowrap; }
+.c-section { display: flex; flex-direction: column; }
+.c-section__no { font-family: var(--f-number); font-weight: 700; font-size: var(--s-section-number); line-height: var(--lh-number); color: var(--c-on-dark-3); }
+.c-section__rule { margin-top: 37.4px; height: 2px; background-color: var(--c-text-2); }
+.c-section__title { margin-top: 26.8px; font-family: var(--f-title); font-weight: 700; font-size: var(--s-section-title); line-height: var(--lh-title); color: var(--c-on-dark); }
+.c-section__text { margin-top: 23.9px; font-size: var(--s-subtitle); line-height: var(--lh-single); color: var(--c-on-dark-2); }
+
+/* ===== 结论大字：引子（28 灰）+ 一句结论（96 粗） ===== */
+.c-statement { display: flex; flex-direction: column; }
+.c-statement__lead { font-size: var(--s-lead); line-height: var(--lh-single); color: var(--c-text-2); }
+.c-statement__text { margin-top: 14.5px; font-family: var(--f-title); font-weight: 700; font-size: var(--s-statement); line-height: var(--lh-title); color: var(--c-text-1); }
+.c-statement__more { margin-top: 36px; font-size: var(--f-body-size); line-height: var(--lh-body); color: var(--c-text-2); }
+
+/* ===== 时间线：一根灰轴，四个节点（正在讲的那个实心蓝、季度字蓝），下面阶段名（粗）和说明 ===== */
+.c-timeline { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 43.2px; }
+.c-timeline__axis { position: absolute; left: 0; right: 0; height: 4.5px; background-color: var(--c-hair); }
+.c-node { position: relative; display: flex; flex-direction: column; }
+.c-node__when { font-family: var(--f-label); font-weight: 700; font-size: var(--s-when); line-height: var(--lh-single); color: var(--c-text-3); }
+.c-node__dot { margin-top: 37.6px; width: 28.8px; height: 28.8px; border-radius: 50%; background-color: var(--c-bg); border: 4px solid var(--c-on-dark-3); }
+.c-node.is-hero .c-node__when { color: var(--c-accent); }
+.c-node.is-hero .c-node__dot { background-color: var(--c-accent); border-color: var(--c-accent); }
+.c-node__tag { margin-top: 33.1px; font-family: var(--f-label); font-weight: 700; font-size: var(--s-tag); line-height: var(--lh-single); color: var(--c-text-1); }
+.c-node__text { margin-top: 21.3px; font-size: var(--f-body-size); line-height: var(--lh-list); color: var(--c-text-2); }
+
+/* ===== 引语：左边标签「原话」，右边引语（36，固定 54 磅行距，引号和正文一起排在正文栏里），下面出处 ===== */
+.c-quote { left: 0; right: 0; display: grid; grid-template-columns: calc(var(--f-text-x) - 1em) minmax(0, 1fr); font-size: var(--s-quote); }
+.c-quote__label { font-size: var(--f-label-size); padding-top: 14.4px; }
+.c-quote__text { font-size: var(--s-quote); line-height: var(--lh-quote); color: var(--c-text-1); }
+.c-quote__src { grid-column: 2; margin: 58px 0 0 0; font-size: var(--s-quote-src); line-height: var(--lh-single); color: var(--c-text-2); }
+
+/* ===== 表格（原生表）：表头 12 粗灰字，表头上下、表尾 1 磅 Ink 线，行间细线，隔行浅灰；第一栏放状态记号 ===== */
+.c-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.c-table th, .c-table td { height: var(--f-cell-h, 74.9px); padding: 0 11.5px; text-align: left; vertical-align: middle;
+  font-size: var(--f-table); line-height: var(--lh-single); color: var(--c-text-1); font-weight: 400; }
+.c-table th { font-family: var(--f-label); font-weight: 700; font-size: var(--f-head); color: var(--c-text-2);
+  border-top: 2px solid var(--c-rule); border-bottom: 2px solid var(--c-rule); }
+.c-table td { border-bottom: 1px solid var(--c-hair); }
+.c-table tr:nth-child(odd) td { background-color: var(--c-surface); }
+.c-table tr:last-child td { border-bottom: 2px solid var(--c-rule); }
+.c-table.is-plain tr:nth-child(odd) td { background-color: var(--c-bg); }
+.c-table td.is-num { font-family: var(--f-number-table); }
+
+/* ===== 计划：时间 / 做什么 / 负责（线 + 字拼，每一行能单独点出来） ===== */
+.c-plan { display: flex; flex-direction: column; }
+.c-plan__head, .c-plan__row { display: grid; grid-template-columns: var(--f-plan-cols, 244.8px minmax(0, 1fr)); align-items: center; height: 95px; }
+.c-plan__head > *, .c-plan__row > * { padding: 0 11.5px; }
+.c-plan__head { border-top: 2px solid var(--c-rule); border-bottom: 2px solid var(--c-rule); }
+.c-plan__row { border-bottom: 1px solid var(--c-hair); font-size: var(--f-body-size); line-height: var(--lh-single); color: var(--c-text-1); }
+.c-plan__row:nth-child(odd) { background-color: var(--c-surface); }
+.c-plan__row:last-child { border-bottom: 2px solid var(--c-rule); }
+.c-plan__when { font-family: var(--f-label); font-weight: 700; }
+
+/* ===== 图表的浏览器预览（data-native 盒子里，转换器忽略，只给截图比对用） ===== */
+.c-chartbox { position: relative; }
+.c-chartbox i, .c-chartbox span { position: absolute; display: block; }
+.c-chartbox__grid { height: 1px; background-color: var(--c-grid); }
+.c-chartbox__axis { height: var(--w-hair); background-color: var(--c-hair); }
+.c-chartbox__seg { height: 4.5px; background-color: var(--c-text-1); transform-origin: 0 50%; }
+.c-chartbox__ref { height: 0; border-top: 2.5px dashed var(--c-on-dark-3); }
+.c-chartbox__dot { width: 12px; height: 12px; border-radius: 50%; background-color: var(--c-text-1); }
+.c-chartbox__dot.is-hero { width: 20px; height: 20px; background-color: var(--c-accent); }
+.c-chartbox__val, .c-chartbox__tick, .c-chartbox__cat { font-size: var(--s-chart); line-height: var(--lh-single); color: var(--c-text-2); white-space: nowrap; }
+.c-chartbox__tick { font-size: var(--s-axis); color: var(--c-text-3); text-align: right; }
+.c-chartbox__val.is-hero { font-weight: 700; font-size: var(--s-note); color: var(--c-accent); }
+.c-chartbox__reflabel { font-size: var(--s-chart); line-height: var(--lh-single); color: var(--c-text-3); white-space: nowrap; }
+
+/* ===== 图表注释：只注释一处，粗蓝，放在那个点正上方 ===== */
+.c-chartnote { font-family: var(--f-label); font-weight: 700; font-size: var(--f-chart-note); line-height: var(--lh-single); color: var(--c-accent);
+  white-space: nowrap; text-align: center; }
+
+/* ===== 图片当证据：裁到证据本身，图注写日期、来源 ===== */
+.c-figure { display: flex; flex-direction: column; }
+.c-figure__img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: contain; object-position: left top; }
+
+/* ===== 两栏对照（问题 → 做法、原因 → 结果）：线 + 字拼的表，中间一栏箭头 ===== */
+.c-pairs__row { display: grid; grid-template-columns: minmax(0, 1fr) 64.8px minmax(0, 1fr); align-items: center; min-height: 95px;
+  border-bottom: 1px solid var(--c-hair); }
+.c-pairs__row > * { padding: 0 11.5px; }
+.c-pairs__row.is-head { min-height: 74.9px; border-top: 2px solid var(--c-rule); border-bottom: 2px solid var(--c-rule); }
+.c-pairs__row.is-band { background-color: var(--c-surface); }
+.c-pairs__row.is-last { border-bottom: 2px solid var(--c-rule); }
+.c-pairs__from, .c-pairs__to { font-size: var(--f-body-size); line-height: var(--lh-body); color: var(--c-text-1); padding-top: 14px; padding-bottom: 14px; }
+.c-pairs__to { font-weight: 700; }
+.c-pairs__to.is-hero { color: var(--c-accent); }
+.c-pairs__arrow { font-size: var(--f-body-size); line-height: var(--lh-single); color: var(--c-text-3); text-align: center; }
+
+/* ===== 格子里的强调和状态字（压过格子的默认字色） ===== */
+.c-score__cell.t-hero, .c-table td.t-hero { color: var(--c-accent); font-weight: 700; }
+.c-score__cell.t-b { font-weight: 700; }
+.c-table td.t-good { color: var(--c-good); font-weight: 700; }
+.c-table td.t-bad { color: var(--c-bad); font-weight: 700; }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p14</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.todo { left: 0; top: var(--e-ct); width: var(--e-main-w); }
+.todo col.c0 { width: 446.4px; }
+</style>
+</head>
+<body>
+<!-- 待核：主栏表（数字 / 说明），没核过的数灰；右栏同一种面板但竖条换灰、标签深蓝「我替你假设了这些：」。整页不用青绿。 -->
+<main class="slide" data-page="p14">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <nav class="c-nav t-chrome" data-el="frame-nav" data-role="footnote"><span class="c-nav__item" data-part="item" data-field="frame">结果</span><span class="c-nav__item" data-part="item" data-field="frame">过程</span><span class="c-nav__item" data-part="item" data-field="frame">数据</span><span class="c-nav__item" data-part="item" data-field="frame">明年</span></nav>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source"></div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">14</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">这些数字还没找到出处，没有放进 PPT</h1><div class="c-heading__rule" data-part="rule"></div></header>
+    <section class="c-body" data-area="body">
+      <table class="c-table is-check todo" data-el="todo">
+        <colgroup><col class="c0"><col></colgroup>
+        <tr><th data-field="fixed" data-role="label">数字</th><th data-field="fixed" data-role="label">说明</th></tr>
+        <tr><td data-field="items.0.text" data-role="body">客户满意度 <span class="t-dim">95%</span></td><td data-field="items.0.why" data-role="body">口述，周报里没找到</td></tr>
+        <tr><td data-field="items.1.text" data-role="body">节省人力约 <span class="t-dim">30%</span></td><td data-field="items.1.why" data-role="body">口述，没有原始数据</td></tr>
+      </table>
+      <aside class="c-panel is-assume" data-el="asm" style="left: var(--e-side-x); top: var(--e-ct); width: var(--e-side-w); height: calc(var(--e-panel-bottom) - var(--e-ct));"><div class="c-panel__bar" data-part="bar"></div><div class="c-panel__tag" data-part="tag" data-field="fixed" data-role="label">我替你假设了这些：</div><p class="c-panel__point" data-part="point" data-field="items.0" data-role="body">听众是部门负责人和 HR</p><p class="c-panel__point" data-part="point" data-field="items.1" data-role="body">时长 15 分钟</p><p class="c-panel__point" data-part="point" data-field="items.2" data-role="body">和去年比只做了有数的两项</p></aside>
+    </section>
+  </div>
+</main>
+</body>
+</html>

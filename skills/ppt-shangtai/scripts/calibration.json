@@ -1,0 +1,53 @@
+{
+  "body_reserve": 0.01,
+  "baseline": {
+    "Avenir Next Condensed|400|normal": [
+      0.3393333,
+      -0.25
+    ],
+    "Georgia|400|italic": [
+      0.3418137,
+      -0.25
+    ],
+    "Avenir Next Condensed|700|normal": [
+      0.2903571,
+      -0.25
+    ],
+    "Georgia|400|normal": [
+      0.3027778,
+      -0.25
+    ],
+    "Heiti SC|400|normal": [
+      0.2894628,
+      -0.2391477
+    ],
+    "Avenir Next|700|normal": [
+      0.3859259,
+      -0.2674074
+    ],
+    "Heiti SC|700|normal": [
+      0.5102,
+      -0.3818667
+    ],
+    "Inter|700|normal": [
+      0.5567143,
+      -0.5
+    ],
+    "Noto Sans SC|700|normal": [
+      0.6185083,
+      -0.54505
+    ],
+    "Noto Sans SC|400|normal": [
+      0.5491667,
+      -0.5
+    ],
+    "Microsoft YaHei|400|normal": [
+      0.3557576,
+      -0.25
+    ],
+    "Microsoft YaHei|700|normal": [
+      0.3739899,
+      -0.25
+    ]
+  }
+}

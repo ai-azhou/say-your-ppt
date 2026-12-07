@@ -1,0 +1,1299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deck/2",
+  "title": "能上台的PPT 内容格式 deck/2",
+  "description": "只放内容：每页结论标题、内容块、出处、讲稿、点击顺序。不写页型、位置、颜色。说明见 references/内容格式.md。",
+  "type": "object",
+  "required": [
+    "schema",
+    "meta",
+    "pages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "deck/2"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "report",
+        "team"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "report": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "byline": {
+          "type": "string"
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "no": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "no",
+              "title"
+            ]
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "period": {
+          "type": "string",
+          "maxLength": 12,
+          "description": "报告期，短写，例 2026、2026 Q4；页框和水印上的报告期只能取它"
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^p[0-9]{2,3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "title_em": {
+            "type": "string"
+          },
+          "hint": {
+            "enum": [
+              "标题页",
+              "目录",
+              "章节",
+              "概述",
+              "结论大字",
+              "结尾",
+              "待核",
+              "数字",
+              "对比",
+              "并列",
+              "先后",
+              "问题 → 解法",
+              "因果",
+              "结果配做法",
+              "举例",
+              "看图",
+              "表格",
+              "图表"
+            ]
+          },
+          "key": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                  "not": {
+                    "enum": [
+                      "title",
+                      "source"
+                    ]
+                  }
+                },
+                "role": {
+                  "enum": [
+                    "小标",
+                    "副标题",
+                    "署名",
+                    "结论",
+                    "数",
+                    "对比",
+                    "做法",
+                    "问题",
+                    "实验",
+                    "说明",
+                    "口径",
+                    "原因",
+                    "要记住的",
+                    "引语",
+                    "图",
+                    "表",
+                    "图表",
+                    "节点",
+                    "条目",
+                    "章节",
+                    "计划",
+                    "补充",
+                    "待核",
+                    "假设"
+                  ]
+                },
+                "fact": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^F[0-9A-Za-z.-]+$"
+                  },
+                  "minItems": 1
+                },
+                "show": {
+                  "enum": [
+                    "stage",
+                    "handout"
+                  ]
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "good",
+                        "warn",
+                        "bad",
+                        "neutral"
+                      ]
+                    },
+                    {
+                      "type": "object"
+                    }
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "role"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "小标"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "副标题"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "署名"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "说明"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "口径"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "要记住的"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "补充"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "结论"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "lead": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "数"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "value",
+                      "label"
+                    ],
+                    "properties": {
+                      "sub": {
+                        "type": "string"
+                      },
+                      "compare": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "对比"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "labels",
+                      "rows"
+                    ],
+                    "properties": {
+                      "labels": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "rows": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "values": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            },
+                            "hero": {
+                              "type": "boolean"
+                            },
+                            "status": {
+                              "enum": [
+                                "good",
+                                "warn",
+                                "bad",
+                                "neutral"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "values"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "做法"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [],
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "问题"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "实验"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "label",
+                      "items"
+                    ],
+                    "properties": {
+                      "note": {
+                        "type": "string"
+                      },
+                      "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "value"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "原因"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "evidence": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "引语"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "图"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "image"
+                    ],
+                    "properties": {
+                      "image": {
+                        "type": "string"
+                      },
+                      "caption": {
+                        "type": "string"
+                      },
+                      "min_text_px": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "表"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "header",
+                      "rows"
+                    ],
+                    "properties": {
+                      "header": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1
+                      },
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "minItems": 1
+                      },
+                      "columns": {
+                        "type": "array",
+                        "items": {
+                          "enum": [
+                            "name",
+                            "time",
+                            "status",
+                            "metric",
+                            "number",
+                            "text"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "type": "object",
+                        "properties": {
+                          "col": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "map": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "enum": [
+                                "good",
+                                "warn",
+                                "bad",
+                                "neutral"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "col",
+                          "map"
+                        ]
+                      },
+                      "hero": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "图表"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "kind",
+                      "categories",
+                      "series"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "column",
+                          "bar",
+                          "line"
+                        ]
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "unit": {
+                        "type": "string"
+                      },
+                      "categories": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 2
+                      },
+                      "series": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "values": {
+                              "type": "array",
+                              "items": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "values"
+                          ]
+                        }
+                      },
+                      "note": {
+                        "type": "string"
+                      },
+                      "reference": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "string"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ]
+                      },
+                      "highlight": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "节点"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "items"
+                    ],
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "minItems": 2,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "when": {
+                              "type": "string"
+                            },
+                            "tag": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "hero": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "when",
+                            "text"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "条目"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "items"
+                    ],
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "no": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "title"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "章节"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "no",
+                      "title"
+                    ],
+                    "properties": {
+                      "no": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "计划"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "items"
+                    ],
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "when": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "hero": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "when",
+                            "text"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "待核"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "items"
+                    ],
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "text": {
+                              "type": "string"
+                            },
+                            "why": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "text",
+                            "why"
+                          ]
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "假设"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "items"
+                    ],
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "good",
+                          "warn",
+                          "bad",
+                          "neutral"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "做法"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "text"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "label",
+                          "items"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "role": {
+                        "const": "问题"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "text"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "label",
+                          "value"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "minItems": 1
+          },
+          "source": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "clicks": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_]+)*$"
+              }
+            }
+          },
+          "emphasis": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "blocks",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

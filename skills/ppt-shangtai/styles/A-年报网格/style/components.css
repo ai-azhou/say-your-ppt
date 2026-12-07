@@ -1,0 +1,232 @@
+/* 年报网格 A · 组件
+   颜色、字体、字号一律用 tokens.css 的变量；只有这一套才用到的尺寸写成下面的组件变量。
+   页面里只摆组件、定位置：坐标都相对内容区（.l-body）算，栏位用 --step（一栏加一个栏距）换算。
+   字的竖直位置：字号 ≤ 72px 的字行高 1.2；
+   数字类（number、number-hero、display）行高 1，字顶（大写、数字的顶）在框顶下 0.136em，基线在 0.864em。 */
+
+:root {
+  --step: calc(var(--grid-col) + var(--grid-gutter));
+  --body-w: calc(var(--page-w) - var(--m-left) - var(--m-right));
+  --body-bottom: calc(var(--row-footer) - var(--grid-gutter));
+  --lh-line: 1.2;                       /* 单倍行距一行 1.2em */
+  --tracking-num: -0.02em;              /* 数字收紧字距（规矩：-3% 左右；样张 84、64、170 磅都是 -2%） */
+  --unit-ratio: 0.45;                   /* %、万、分钟是数字字号的 0.42–0.5 倍，站在同一条基线 */
+  --rule-hinge: 8px;                    /* 对比页铰链粗线 4 磅 */
+  --rule-axis: 6px;                     /* 年轴 3 磅 */
+}
+
+/* ——————————————————————— 共用文字样式 ——————————————————————— */
+.t-label { font-family: var(--f-label); font-weight: 700; font-size: var(--s-label); line-height: var(--lh-line); color: var(--c-text-2); }
+.t-strong { font-family: var(--f-label); font-weight: 700; color: var(--c-text-1); }
+.t-body { font-family: var(--f-body); font-weight: 400; font-size: var(--s-body-min-stage); line-height: var(--lh-line); color: var(--c-text-1); }
+.t-note { font-family: var(--f-body); font-weight: 400; font-size: var(--s-body); line-height: var(--lh-line); color: var(--c-text-2); }
+.t-num { font-family: var(--f-number); font-weight: 700; line-height: var(--lh-number); letter-spacing: var(--tracking-num);
+  color: var(--c-text-1); white-space: nowrap; }
+.t-num .t-unit, .t-unit { font-size: calc(var(--unit-ratio) * 1em); letter-spacing: 0; }
+.t-key { color: var(--c-accent); }          /* 一页一个蓝：只给 key 那个块里要记住的数 */
+.t-past { color: var(--c-text-3); }         /* 过去的数、没核过的数、退灰的行 */
+.t-mark { font-weight: inherit; }           /* 冒号这类记号（data-field="mark"） */
+
+/* ——————————————————————— 版面 ——————————————————————— */
+.l-title { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-title); }
+.l-body { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-content-top); bottom: calc(var(--page-h) - var(--body-bottom)); }
+.l-body > * { position: absolute; }
+
+/* ——————————————————————— page-frame：粗黑线、书眉、页码 ——————————————————————— */
+.c-page-frame__rule { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--row-top-rule);
+  height: var(--w-rule-thick); background-color: var(--c-rule); }
+.c-page-frame__no, .c-page-frame__chapter, .c-page-frame__team, .c-page-frame__pno {
+  position: absolute; font-family: var(--f-body); font-size: var(--s-running-head); line-height: var(--lh-line); white-space: nowrap; }
+.c-page-frame__no { left: var(--m-left); top: var(--row-running-head); width: var(--grid-col); font-weight: 700;
+  font-family: var(--f-number); color: var(--c-text-1); letter-spacing: 0.045em; }
+.c-page-frame__chapter { left: calc(var(--m-left) + var(--step)); width: calc(7 * var(--step) - var(--grid-gutter)); top: var(--row-running-head); color: var(--c-text-1); }
+.c-page-frame__chapter.is-solo { left: var(--m-left); width: calc(8 * var(--step) - var(--grid-gutter)); font-weight: 700; }   /* 没有章号（目录页写报告名）时顶到左边、加粗 */
+.c-page-frame__team { right: var(--m-right); width: calc(4 * var(--step) - var(--grid-gutter)); top: var(--row-running-head); color: var(--c-text-2); text-align: right; }
+.c-page-frame__pno { right: var(--m-right); width: var(--grid-col); top: var(--row-footer); color: var(--c-text-3); text-align: right; font-family: var(--f-number); }
+
+/* ——————————————————————— source：左下一行出处（页脚区，frame 层） ——————————————————————— */
+.c-source { position: absolute; left: var(--m-left); top: var(--row-footer); width: calc(4 * var(--step) - var(--grid-gutter)); }
+.c-source__text { font-family: var(--f-body); font-size: var(--s-footnote); line-height: var(--lh-line); color: var(--c-text-3); }
+
+/* ——————————————————————— handout-note：发给领导版补的那句（data-show="handout"） ———————————————————————
+   放在页脚那一行：有出处时从第 5 栏起（出处占 1–4 栏），没有出处时从第 1 栏起；到第 11 栏为止（第 12 栏是页码）。
+   这样两个版本的正文排法一样，只多这一行，不会压到正文。 */
+.c-handout-note { position: absolute; top: var(--row-footer); left: calc(var(--m-left) + 4 * var(--step)); width: calc(7 * var(--step) - var(--grid-gutter));
+  font-family: var(--f-body); font-size: var(--s-body-min); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-handout-note--solo { left: var(--m-left); width: calc(11 * var(--step) - var(--grid-gutter)); }
+
+/* ——————————————————————— title：标题通栏左对齐，36 磅粗，不上色 ——————————————————————— */
+.c-title { font-family: var(--f-title); font-weight: 700; font-size: var(--s-title); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-title--plan { font-size: calc(var(--s-title) * 4 / 3); }     /* 结尾页说明年：48 磅 */
+.c-title--long { font-size: calc(var(--s-title) * 8 / 9); }     /* 一行放不下 36 磅时退到 32 磅（不低于 28） */
+
+/* ——————————————————————— cover：报告名、一句话主张、署名 ——————————————————————— */
+.c-cover { display: flex; flex-direction: column; }
+.c-cover__kicker { font-family: var(--f-label); font-weight: 700; font-size: calc(var(--s-title) * 7 / 9); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-cover__title { margin-top: 18px; font-family: var(--f-title); font-weight: 700; font-size: var(--s-display); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-cover__handout { margin-top: 20px; font-family: var(--f-body); font-size: var(--s-body-min); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-cover__byline { margin-top: 39px; font-family: var(--f-body); font-weight: 400; font-size: var(--s-body); line-height: var(--lh-line); color: var(--c-text-2); }
+
+/* ——————————————————————— bleed-number：被页边裁掉的超大数字（decor 层） ——————————————————————— */
+.c-bleed-number { position: absolute; font-family: var(--f-number); font-weight: 700; line-height: 1; white-space: nowrap; }
+.c-bleed-number--year { font-size: var(--s-display-year); letter-spacing: -0.03em; color: var(--c-accent); }
+.c-bleed-number--section { font-size: var(--s-section-number); letter-spacing: -0.04em; color: var(--c-text-1); }
+
+/* ——————————————————————— index：年报索引（目录；并列要点也用它） ———————————————————————
+   每条一根横线（第一根细黑、其余发丝），左边两栏放 64 磅编号，右边放「章名：一句话」，编号和字顶对齐。 */
+.c-index { display: flex; flex-direction: column; }
+.c-index__row { display: grid; grid-template-columns: calc(2 * var(--step)) minmax(0, 1fr); column-gap: 0;
+  min-height: var(--index-row, 172.8px); border-top: var(--w-hair) solid var(--c-hair); }
+.c-index__rule { height: var(--w-rule); background-color: var(--c-rule); }       /* 第一根细黑线单独一个元素，标块名 */
+.c-index__rule + .c-index__row { border-top: 0 none; }
+.c-index__row:last-child { border-bottom: var(--w-hair) solid var(--c-hair); }
+.c-index__no { margin-top: calc(28.8px - 0.136em); margin-left: -0.046em; font-family: var(--f-number); font-weight: 700;
+  font-size: calc(var(--s-number) * 64 / 84); line-height: 1; letter-spacing: var(--tracking-num); color: var(--c-text-1); white-space: nowrap; }
+.c-index__body { margin-top: calc(28.8px - 0.236em); font-size: calc(var(--s-subtitle)); line-height: var(--lh-line); min-width: 0; }
+.c-index__title { font-family: var(--f-label); font-weight: 700; color: var(--c-text-1); }
+.c-index__text { font-family: var(--f-body); font-weight: 400; color: var(--c-text-2); }
+.c-index__text .t-key { font-weight: 700; }
+/* 要点版（并列）：结论 20 粗黑一行，说明 16 常规 text_2 两行内；没有编号就不留编号栏 */
+.c-index--points .c-index__row { grid-template-columns: calc(4 * var(--step)) minmax(0, 1fr); min-height: var(--index-row, 144px); }
+.c-index--points .c-index__body { font-size: calc(var(--s-subtitle) * 20 / 24); }
+.c-index--points .c-index__title { margin-top: calc(28.8px - 0.236em); font-size: var(--s-subtitle); line-height: var(--lh-line); padding-right: var(--grid-gutter); }
+
+/* ——————————————————————— section-head：章节页右边三栏的章名和一句话 ——————————————————————— */
+.c-section-head { display: flex; flex-direction: column; }
+.c-section-head__title { font-family: var(--f-title); font-weight: 700; font-size: calc(var(--s-title) * 2); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-section-head__text { margin-top: 46px; font-family: var(--f-body); font-size: calc(var(--s-subtitle) * 22 / 24); line-height: calc(var(--lh-line) * var(--lh-subtitle)); color: var(--c-text-2); }
+
+/* ——————————————————————— statement：一行引子 + 一句结论（结论字号按页宽算，一行和粗黑线一样长） ——————————————————————— */
+.c-statement__lead { font-family: var(--f-body); font-weight: 400; font-size: calc(var(--s-subtitle) * 28 / 24); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-statement__text { font-family: var(--f-title); font-weight: 700; font-size: var(--statement-size, var(--s-statement)); line-height: 1;
+  color: var(--c-text-1); white-space: nowrap; }
+
+/* ——————————————————————— figure：一个数、下面一行粗说明、一行灰注 ———————————————————————
+   --hero 316.5 磅蓝（主角），--side 84 磅黑（配角）。说明的基线在数字基线下 64px，注在说明下 0.4 英寸。 */
+.c-figure { display: flex; flex-direction: column; }
+.c-figure__value { font-family: var(--f-number); font-weight: 700; font-size: var(--fig-size, var(--s-number)); line-height: 1;
+  letter-spacing: var(--tracking-num); color: var(--c-text-1); white-space: nowrap; }
+.c-figure__value .t-unit { font-size: calc(var(--fig-unit, 0.5) * 1em); letter-spacing: 0; }
+.c-figure__label { margin-top: calc(29.7px - 0.136 * var(--fig-size, var(--s-number))); font-family: var(--f-label); font-weight: 700;
+  font-size: var(--s-body-min-stage); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-figure__sub { margin-top: 14.4px; font-family: var(--f-body); font-size: var(--s-body); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-figure--hero { --fig-size: var(--s-number-hero); --fig-unit: 0.42; }
+.c-figure--hero .c-figure__value { letter-spacing: -0.035em; margin-left: -0.049em; }
+.c-figure--hero .c-figure__value .t-unit { margin-left: 0.083em; }
+.c-figure--side .c-figure__value { margin-left: -0.046em; }
+.c-figure__rule { height: var(--w-hair); background-color: var(--c-hair); }
+.c-figure__divider { width: var(--w-rule); background-color: var(--c-rule); }
+
+/* ——————————————————————— hinge：对比铰链 ———————————————————————
+   一根竖的粗黑线；左边改版前（灰、右对齐贴着线），右边改版后（黑、左对齐贴着线），每行基线对齐；左边三栏放指标名。 */
+.c-hinge { --hinge-x: calc(6 * var(--step) - var(--grid-gutter) / 2); --hinge-gap: 50.4px; }
+.c-hinge__line { position: absolute; left: calc(var(--hinge-x) - var(--rule-hinge) / 2); top: 0; bottom: 0; width: var(--rule-hinge); background-color: var(--c-rule); }
+.c-hinge__head { position: absolute; top: 7.2px; font-family: var(--f-label); font-weight: 700; font-size: var(--s-label); line-height: var(--lh-line); white-space: nowrap; }
+.c-hinge__head--before { left: calc(3 * var(--step)); right: calc(100% - var(--hinge-x) + var(--hinge-gap)); color: var(--c-text-3); text-align: right; }
+.c-hinge__head--after { left: calc(var(--hinge-x) + var(--hinge-gap)); right: 0; color: var(--c-text-1); }
+.c-hinge__row { position: absolute; left: 0; right: 0; }
+.c-hinge__rule { position: absolute; left: 0; right: 0; height: var(--w-hair); background-color: var(--c-hair); }
+.c-hinge__label { position: absolute; left: 0; width: calc(3 * var(--step) - var(--grid-gutter)); font-family: var(--f-label); font-weight: 700;
+  font-size: var(--s-body-min-stage); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-hinge__before, .c-hinge__after { position: absolute; font-family: var(--f-number); font-weight: 700; line-height: 1; letter-spacing: var(--tracking-num); white-space: nowrap; }
+.c-hinge__before { left: calc(3 * var(--step)); right: calc(100% - var(--hinge-x) + var(--hinge-gap)); text-align: right; color: var(--c-text-3); }
+.c-hinge__after { left: calc(var(--hinge-x) + var(--hinge-gap)); right: 0; margin-left: -0.048em; color: var(--c-text-1); }
+.c-hinge__before .t-unit, .c-hinge__after .t-unit { font-size: 0.45em; letter-spacing: 0; }
+.c-hinge__text { position: absolute; font-family: var(--f-body); font-size: var(--s-body-min-stage); line-height: var(--lh-line); }
+.c-hinge__text--before { right: calc(100% - var(--hinge-x) + var(--hinge-gap)); left: calc(3 * var(--step)); text-align: right; color: var(--c-text-2); }
+.c-hinge__text--after { left: calc(var(--hinge-x) + var(--hinge-gap)); right: 0; color: var(--c-text-1); }
+
+/* ——————————————————————— year-axis：12 栏 = 12 个月的年轴 ———————————————————————
+   粗年轴横穿全宽；季度号 48 磅粗站在轴上方，说明挂在轴下方；关键那个月在轴上压一段蓝；还没排的季度虚线留着。 */
+.c-year-axis { --axis-y: 331.2px; }
+.c-year-axis__axis { position: absolute; left: 0; top: calc(var(--axis-y) - var(--rule-axis) / 2); height: var(--rule-axis); background-color: var(--c-rule); }
+.c-year-axis__open { position: absolute; top: calc(var(--axis-y) - var(--w-rule) / 2); height: 0; border-top: var(--w-rule) dashed var(--c-text-3); }
+.c-year-axis__tick { position: absolute; top: var(--axis-y); width: 2px; height: 31.7px; margin-left: -1px; background-color: var(--c-rule); }
+.c-year-axis__tick--month { width: 1.5px; height: 14.4px; margin-left: -0.75px; background-color: var(--c-text-2); }
+.c-year-axis__tick--open { background-color: var(--c-text-3); }
+.c-year-axis__mark { position: absolute; top: calc(var(--axis-y) - 10.1px); height: 20.2px; width: calc(var(--step)); background-color: var(--c-accent); }
+.c-year-axis__item { position: absolute; width: calc(3 * var(--step) - var(--grid-gutter)); }
+.c-year-axis__when { position: absolute; left: 0; right: 0; top: calc(var(--axis-y) - 164.3px); margin-left: -0.046em; font-family: var(--f-number); font-weight: 700;
+  font-size: calc(var(--s-subtitle) * 2); line-height: 1; letter-spacing: var(--tracking-num); color: var(--c-text-1); white-space: nowrap; }
+.c-year-axis__desc { position: absolute; top: calc(var(--axis-y) + 57.6px); left: 0; right: 0; }
+.c-year-axis__tag { font-family: var(--f-label); font-weight: 700; font-size: var(--s-subtitle); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-year-axis__text { margin-top: 20px; font-family: var(--f-body); font-size: var(--s-body-min-stage); line-height: calc(var(--lh-line) * 1.2); color: var(--c-text-2); }
+.c-year-axis__text .t-key { font-weight: 700; }
+.c-year-axis__plan { font-family: var(--f-body); font-size: calc(var(--s-body) * 1.25); line-height: calc(var(--lh-line) * 1.2); color: var(--c-text-1); }
+
+/* ——————————————————————— chart：图名、原生柱状图、标注 ———————————————————————
+   原生图表照 style.json 的 chart.bar 画；盒子里的柱子只是浏览器预览，转换器忽略。 */
+.c-chart__label { font-family: var(--f-label); font-weight: 700; font-size: var(--s-label); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-chart__plot { position: absolute; }
+.c-chart__bars { position: absolute; left: 0; right: 0; top: 6%; bottom: 60.5px; display: flex; align-items: flex-end; }
+.c-chart__slot { flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.c-chart__bar { width: 69%; background-color: var(--c-data-2); }
+.c-chart__bar.is-key { background-color: var(--c-accent); }
+.c-chart__val { font-family: var(--f-body); font-size: var(--s-caption); line-height: 1.2; color: var(--c-text-2); margin-bottom: 6px; }
+.c-chart__val.is-key { font-weight: 700; font-size: calc(var(--s-caption) * 14 / 12); color: var(--c-accent); }
+.c-chart__axis { position: absolute; left: 0; right: 0; bottom: 60.5px; height: var(--w-rule); background-color: var(--c-rule); }
+.c-chart__cats { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; }
+.c-chart__cat { flex: 1 1 0; text-align: center; font-family: var(--f-body); font-size: calc(var(--s-caption) * 13 / 12); line-height: 1.2; color: var(--c-text-2); }
+.c-chart__val { font-size: calc(var(--s-caption) * 13 / 12); }
+.c-chart__note { text-align: right; font-family: var(--f-body); font-size: var(--s-body); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-chart__note-key { font-family: var(--f-label); font-weight: 700; font-size: calc(var(--s-title)); line-height: var(--lh-line); color: var(--c-accent); }
+
+/* ——————————————————————— rule-table：只有横线的原生表格 ———————————————————————
+   表头上粗线（2 磅黑）、表头下细黑线（0.75 磅）、行间发丝线（0.5 磅）、表尾粗线；栏边对齐 12 栏栅格。 */
+.c-rule-table { border-collapse: collapse; table-layout: fixed; }
+.c-rule-table th, .c-rule-table td { padding: 5.76px 21.6px 5.76px 0; text-align: left; border-left: 0 none; border-right: 0 none; }
+.c-rule-table th { vertical-align: bottom; font-family: var(--f-label); font-weight: 700; font-size: var(--s-label); line-height: var(--lh-line); color: var(--c-text-2);
+  border-top: 4px solid var(--c-rule); border-bottom: 1.5px solid var(--c-rule); height: 79.2px; }
+.c-rule-table td { vertical-align: middle; font-family: var(--f-body); font-weight: 400; font-size: var(--s-body-min-stage); line-height: var(--lh-line); color: var(--c-text-1);
+  border-top: 1px solid var(--c-hair); height: var(--table-row, 95px); }
+.c-rule-table tbody tr:first-child td { border-top: 1.5px solid var(--c-rule); }
+.c-rule-table tbody tr:last-child td { border-bottom: 4px solid var(--c-rule); }
+.c-rule-table td.is-strong { font-weight: 700; }
+.c-rule-table tr.is-past td { color: var(--c-text-3); font-weight: 400; }
+.c-rule-table td.t-key { color: var(--c-accent); font-weight: 700; }
+.c-rule-table .is-num { text-align: right; }
+
+/* ——————————————————————— quote：引语 ——————————————————————— */
+.c-quote__text { font-family: var(--f-quote); font-weight: 400; font-size: calc(var(--s-subtitle) * 2); line-height: calc(var(--lh-line) * var(--lh-quote)); color: var(--c-text-1); }
+.c-quote__text { text-indent: 1em hanging; }   /* 开头的「悬挂在栏外：框从悬挂的位置起，第二行起缩进一个字，字对齐栏线 */
+.c-quote__rule { height: var(--rule-axis); width: var(--grid-col); background-color: var(--c-rule); }
+.c-quote__source { font-family: var(--f-body); font-size: var(--s-body); line-height: var(--lh-line); color: var(--c-text-2); }
+
+/* ——————————————————————— assume-list：待核页右栏「我替你假设了这些」 ——————————————————————— */
+.c-assume-list { display: flex; flex-direction: column; border-top: 4px solid var(--c-rule); border-bottom: 4px solid var(--c-rule); }
+.c-assume-list__head { font-family: var(--f-label); font-weight: 700; font-size: var(--s-body-min-stage); line-height: var(--lh-line); color: var(--c-text-1);
+  padding: 0 0 31px; border-bottom: 1.5px solid var(--c-rule); }
+.c-assume-list__item { font-family: var(--f-body); font-size: var(--s-body-min-stage); line-height: var(--lh-line); color: var(--c-text-1);
+  padding: 25px 0 39.8px; border-top: 1px solid var(--c-hair); }
+.c-assume-list__head + .c-assume-list__item { border-top: 0 none; }
+
+/* ——————————————————————— lede：概述那一段话（年报导语：上面一根细黑线，36 磅常规，左九栏） ——————————————————————— */
+.c-lede { padding-top: 40px; border-top: var(--w-rule) solid var(--c-rule); font-family: var(--f-body); font-weight: 400;
+  font-size: calc(var(--s-subtitle) * 1.5); line-height: calc(var(--lh-line) * 1.15); color: var(--c-text-1); }
+.c-lede .t-key { font-weight: 700; }
+
+/* ——————————————————————— picture：图片方角、宽度对齐栏，说明在右栏 ——————————————————————— */
+.c-picture__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 0; }
+.c-picture__caption { font-family: var(--f-label); font-weight: 700; font-size: var(--s-label); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-picture__meta { margin-top: 8px; font-family: var(--f-body); font-size: var(--s-caption); line-height: var(--lh-line); color: var(--c-text-2); }
+
+/* ——————————————————————— method-list：结果配做法、问题 → 解法里的「一件一行」 ——————————————————————— */
+.c-method-list { display: flex; flex-direction: column; }
+.c-method-list__head { font-family: var(--f-label); font-weight: 700; font-size: var(--s-label); line-height: var(--lh-line); color: var(--c-text-2);
+  padding-top: 22px; border-top: var(--w-rule) solid var(--c-rule); }
+.c-method-list__item { font-family: var(--f-body); font-size: var(--s-subtitle); line-height: var(--lh-line); color: var(--c-text-1);
+  padding: 18px 0 20px; border-bottom: var(--w-hair) solid var(--c-hair); }
+.c-method-list__item:last-child { border-bottom: 0 none; }
+
+/* ——————————————————————— cause：因果（左边原因 → 右边结果；中间一个灰色大箭头记号） ——————————————————————— */
+.c-cause__text { font-family: var(--f-title); font-weight: 700; font-size: var(--s-title); line-height: var(--lh-line); color: var(--c-text-1); }
+.c-cause__evidence { margin-top: 28.8px; font-family: var(--f-body); font-size: var(--s-subtitle); line-height: var(--lh-line); color: var(--c-text-2); }
+.c-cause__evidence .t-fixed { font-weight: 700; color: var(--c-text-1); }
+.c-arrow { font-family: var(--f-number); font-weight: 700; font-size: var(--s-number); line-height: 1; color: var(--c-text-3); white-space: nowrap; }
+
+/* 问题 → 解法：铰链两边放字（左边问题灰、右对齐，右边做法黑、粗） */
+.c-hinge__text--lg { font-size: calc(var(--s-subtitle) * 28 / 24); }
+.c-hinge__text--after.c-hinge__text--lg { font-weight: 700; }
+
+/* ——————————————————————— 一页一个蓝：放在最后，压过各组件自己的字色 ——————————————————————— */
+.t-key, .t-key .t-unit { color: var(--c-accent); }

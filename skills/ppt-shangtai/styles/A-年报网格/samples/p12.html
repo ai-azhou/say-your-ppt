@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p12 并列 · 年报网格</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+</head>
+<body>
+<main class="slide" data-page="p12">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-page-frame">
+      <div class="c-page-frame__rule" data-part="rule"></div>
+      <div class="c-page-frame__no" data-part="chapter-no" data-el="hd-no" data-field="frame" data-role="footnote">03</div>
+      <div class="c-page-frame__chapter" data-part="chapter" data-el="hd-chapter" data-field="frame" data-role="footnote">数据</div>
+      <div class="c-page-frame__team" data-part="team" data-el="hd-team" data-field="frame" data-role="footnote">用户增长组</div>
+      <div class="c-page-frame__pno" data-part="page-no" data-el="pno" data-field="frame" data-auto="page-no" data-role="footnote">12</div>
+    </div>
+  </div>
+  <div data-layer="content">
+    <div class="l-title" data-area="title">
+      <div class="c-title" data-part="title" data-el="title" data-field="title" data-role="title">把结果写回实验记录</div>
+    </div>
+    <div class="l-body" data-area="body">
+      <div class="c-index c-index--points" style="left:0; right:0; top:0;">
+        <div class="c-index__rule" data-part="rule" data-el="pts" data-fact="F02 F05"></div>
+        <div class="c-index__row" data-el="pts.items.0" style="--index-row:312px;">
+          <div class="c-index__title" data-part="title" data-field="items.0.title" data-role="label">改版结果</div>
+          <div class="c-index__body c-index__text" data-part="text" data-field="items.0.text" data-role="body">新手引导从 7 步改成 3 步。</div>
+        </div>
+        <div class="c-index__row" data-el="pts.items.1" style="--index-row:312px;">
+          <div class="c-index__title" data-part="title" data-field="items.1.title" data-role="label">实验记录</div>
+          <div class="c-index__body c-index__text" data-part="text" data-field="items.1.text" data-role="body">上线 18 个实验，其中 11 个有效。</div>
+        </div>
+      </div>
+    </div>
+    <div class="c-handout-note c-handout-note--solo" data-part="text" data-el="x1" data-field="text" data-role="body" data-show="handout">改版和实验结果都采用原来的数据口径。</div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p14 待核 · 年报网格</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+</head>
+<body>
+<main class="slide" data-page="p14">
+  <div data-layer="bg">
+    <div style="position:absolute; inset:0; background-color:var(--c-bg-alt);"></div>
+  </div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-page-frame">
+      <div class="c-page-frame__rule" data-part="rule"></div>
+      <div class="c-page-frame__no" data-part="chapter-no" data-el="hd-no" data-field="fixed" data-role="footnote">附</div>
+      <div class="c-page-frame__chapter" data-part="chapter" data-el="hd-chapter" data-field="fixed" data-role="footnote">待核清单</div>
+      <div class="c-page-frame__team" data-part="team" data-el="hd-team" data-field="frame" data-role="footnote">用户增长组</div>
+      <div class="c-page-frame__pno" data-part="page-no" data-el="pno" data-field="frame" data-auto="page-no" data-role="footnote">14</div>
+    </div>
+  </div>
+  <div data-layer="content">
+    <div class="l-title" data-area="title">
+      <div class="c-title c-title--long" data-part="title" data-el="title" data-field="title" data-role="title">这些数字还没找到出处，没有放进 PPT</div>
+    </div>
+    <div class="l-body" data-area="body">
+      <table class="c-rule-table" data-el="todo" style="left:0; top:21.6px; width:calc(7 * var(--step) - var(--grid-gutter));">
+        <colgroup><col style="width:calc(4 * var(--step));"><col></colgroup>
+        <thead><tr><th data-part="head" data-field="fixed" data-role="label">数字</th><th data-part="head" data-field="fixed" data-role="label">说明</th></tr></thead>
+        <tbody>
+          <tr style="--table-row:108px;"><td data-part="cell" data-field="items.0.text" data-role="body">客户满意度 <span class="t-past">95%</span></td><td style="color:var(--c-text-2);" data-part="cell" data-field="items.0.why" data-role="body">口述，周报里没找到</td></tr>
+          <tr style="--table-row:108px;"><td data-part="cell" data-field="items.1.text" data-role="body">节省人力约 <span class="t-past">30%</span></td><td style="color:var(--c-text-2);" data-part="cell" data-field="items.1.why" data-role="body">口述，没有原始数据</td></tr>
+        </tbody>
+      </table>
+      <div class="c-assume-list" data-el="asm" style="left:calc(8 * var(--step)); right:0; top:21.6px;">
+        <div class="c-assume-list__head" data-part="head" data-field="fixed" data-role="label">我替你假设了这些：</div>
+        <div class="c-assume-list__item" data-part="item" data-field="items.0" data-role="body">听众是部门负责人和 HR</div>
+        <div class="c-assume-list__item" data-part="item" data-field="items.1" data-role="body">时长 15 分钟</div>
+        <div class="c-assume-list__item" data-part="item" data-field="items.2" data-role="body">和去年比只做了有数的两项</div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

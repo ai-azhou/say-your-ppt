@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p09</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.main { left: 0; top: var(--e-ct); width: var(--e-main-w); bottom: calc(var(--e-body-h) - var(--e-panel-bottom)); }
+.tbwrap { flex: 0 1 483.8px; min-height: 0; }
+.tb { height: 100%; --e-row-h: auto; }
+.tb col.c0 { width: 460.8px; } .tb col.c1 { width: 216px; } .tb col.c2 { width: 201.6px; }
+</style>
+</head>
+<body>
+<!-- 表格：深蓝底白字表头、只画横线（表头上下和表尾 1 磅深蓝，行间发丝线）；主角那一行浅青绿底；「有效」青绿加粗、「无效」整行灰；右栏「要记住的」。 -->
+<main class="slide" data-page="p09">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <nav class="c-nav t-chrome" data-el="frame-nav" data-role="footnote"><span class="c-nav__item" data-part="item" data-field="frame">结果</span><span class="c-nav__item" data-part="item" data-field="frame">过程</span><span class="c-nav__item is-current" data-part="item" data-field="frame">数据<span class="c-nav__bar" data-part="bar-nav"></span></span><span class="c-nav__item" data-part="item" data-field="frame">明年</span></nav>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source t-foot" data-el="source" data-field="source" data-role="footnote" data-part="source">数据：实验平台记录，2026 年 1–11 月</div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">9</div></div>
+  </div>
+  <div data-layer="content">
+    <header class="c-heading" data-area="title"><h1 class="c-heading__title" data-el="title" data-field="title" data-role="title" data-part="title">18 个实验里挑 5 个</h1><div class="c-heading__rule" data-part="rule"></div></header>
+    <section class="c-body" data-area="body">
+      <div class="c-mainstack main"><div class="tbwrap">
+      <table class="c-table tb" data-el="tb" data-fact="F02">
+        <colgroup><col class="c0"><col class="c1"><col class="c2"><col></colgroup>
+        <tr><th data-field="header.0" data-role="label">实验</th><th data-field="header.1" data-role="label">上线月份</th><th data-field="header.2" data-role="label">结果</th><th data-field="header.3" data-role="label">看哪个指标</th></tr>
+          <tr class="is-hero"><td data-field="rows.0.0" data-role="body">新手引导三步版</td><td data-field="rows.0.1" data-role="body">6 月</td><td class="is-good" data-field="rows.0.2" data-role="body">有效</td><td data-field="rows.0.3" data-role="body">次月留存</td></tr>
+          <tr><td data-field="rows.1.0" data-role="body">注册页去掉手机验证</td><td data-field="rows.1.1" data-role="body">2 月</td><td class="is-good" data-field="rows.1.2" data-role="body">有效</td><td data-field="rows.1.3" data-role="body">注册完成率</td></tr>
+          <tr><td data-field="rows.2.0" data-role="body">老带新双向奖励</td><td data-field="rows.2.1" data-role="body">8 月</td><td class="is-good" data-field="rows.2.2" data-role="body">有效</td><td data-field="rows.2.3" data-role="body">新增付费</td></tr>
+          <tr class="is-dim"><td data-field="rows.3.0" data-role="body">首页推荐改版</td><td data-field="rows.3.1" data-role="body">4 月</td><td data-field="rows.3.2" data-role="body">无效</td><td data-field="rows.3.3" data-role="body">次日留存</td></tr>
+          <tr class="is-dim"><td data-field="rows.4.0" data-role="body">推送时间调整</td><td data-field="rows.4.1" data-role="body">9 月</td><td data-field="rows.4.2" data-role="body">无效</td><td data-field="rows.4.3" data-role="body">次日留存</td></tr>
+      </table></div>
+        <p class="c-handout" data-el="x1" data-field="text" data-role="body" data-show="handout">全年上线 18 个实验，其中 11 个有效，这里挑了 5 个。</p>
+      </div>
+      <aside class="c-panel" data-el="tk" style="left: var(--e-side-x); top: var(--e-ct); width: var(--e-side-w); height: calc(var(--e-panel-bottom) - var(--e-ct));"><div class="c-panel__bar" data-part="bar"></div><div class="c-panel__tag" data-part="tag" data-field="fixed" data-role="label">要记住的</div><p class="c-panel__point" data-part="point" data-field="text" data-role="body" data-keep-lines><span class="c-panel__para">新手引导三步版、<br>注册页去掉手机验证、<br>老带新双向奖励有效</span><span class="c-panel__para">无效的都看次日留存</span></p></aside>
+    </section>
+  </div>
+</main>
+</body>
+</html>

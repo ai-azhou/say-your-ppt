@@ -1,0 +1,18 @@
+{
+  "schema": "style-pack/0.3",
+  "color": {
+    "bg": "FFFFFF",
+    "text_1": "141414",
+    "accent": "234E8B",
+    "data": ["234E8B"]
+  },
+  "font": {
+    "title": {"latin": "sans-serif", "ea": "示例中文", "weight": "regular"},
+    "body": {"latin": "sans-serif", "ea": "示例中文", "weight": "regular"},
+    "number": {"latin": "sans-serif", "ea": "示例中文", "weight": "regular"},
+    "label": {"latin": "sans-serif", "ea": "示例中文", "weight": "regular"}
+  },
+  "size_pt": {"body": 22},
+  "page": {"width_in": 13.333, "height_in": 7.5, "safe_margin_in": [0.5, 0.5, 0.5, 0.5]},
+  "chart": {"bar": {"category_labels": {"show": true}, "value_axis": {"show": true}}}
+}

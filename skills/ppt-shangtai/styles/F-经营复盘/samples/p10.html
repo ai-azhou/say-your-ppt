@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>p10</title>
+<link rel="stylesheet" href="../style/fonts.css">
+<link rel="stylesheet" href="../style/tokens.css">
+<link rel="stylesheet" href="../style/base.css">
+<link rel="stylesheet" href="../style/components.css">
+<style>
+.c-body.is-big { top: var(--row-title); height: calc(var(--row-body-bottom) - var(--row-title)); }
+.q1 { left: 0; right: 0; top: calc(305.3px - var(--row-title)); grid-template-columns: var(--f-text-x) minmax(0, 1fr); }
+.q1 .c-quote__label { padding-top: calc(319.7px - 305.3px); }
+.q1 .c-quote__src { margin-left: 0; }
+</style>
+</head>
+<body>
+<!-- 举例：左边标签「原话」，右边引语（36，固定 54 磅行距，引号和正文一起排在正文栏里），下面出处。 引语的出处紧随引语。 -->
+<main class="slide" data-page="p10">
+  <div data-layer="bg"></div>
+  <div data-layer="decor"></div>
+  <div data-layer="frame">
+    <div class="c-runhead t-chrome" data-el="frame-head" data-role="footnote"><span data-part="report" data-field="frame">2026 年度述职</span><span data-field="mark"> · </span><span data-part="team" data-field="frame">用户增长组</span></div>
+    <div class="c-chapter t-chrome" data-el="frame-chapter" data-field="frame" data-role="footnote" data-part="chapter">过程</div>
+    <i class="c-pagerule is-head" data-part="rule"></i><i class="c-pagerule is-foot" data-part="rule"></i>
+    <div class="c-footer" data-area="footer"><div class="c-footer__source"></div><div class="c-footer__folio t-foot" data-el="frame-folio" data-field="frame" data-role="footnote" data-part="folio">10</div></div>
+  </div>
+  <div data-layer="content">
+    <section class="c-body is-big" data-area="body">
+      <div class="c-quote q1" data-el="q1">
+        <p class="c-quote__label t-tag" data-field="fixed" data-role="label" data-part="label">原话</p>
+        <p class="c-quote__text" data-field="text" data-role="quote" data-part="text">「注册流程顺了以后，<br>客服关于注册的投诉少了很多。」</p>
+        <p class="c-quote__src" data-ref="q1.source" data-role="footnote" data-part="source">——客服组周报，2026 年 5 月</p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

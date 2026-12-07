@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="36.0" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="60.8" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">1 月</text>
+<rect x="97.7" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="122.5" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">2 月</text>
+<rect x="159.3" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="184.2" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">3 月</text>
+<rect x="221.0" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="245.8" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">4 月</text>
+<rect x="282.7" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="307.5" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">5 月</text>
+<rect x="344.3" y="36.0" width="49.7" height="378.0" fill="#E6EBFA"/>
+<text x="369.2" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">6 月</text>
+<rect x="406.0" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="430.8" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">7 月</text>
+<rect x="467.7" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="492.5" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">8 月</text>
+<rect x="529.3" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="554.2" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">9 月</text>
+<rect x="591.0" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="615.8" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">10 月</text>
+<rect x="652.6" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="677.5" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">11 月</text>
+<rect x="714.3" y="36.0" width="49.7" height="378.0" fill="#F1F1EE"/>
+<text x="739.1" y="429.0" font-family="Inter, Microsoft YaHei, PingFang SC, Hiragino Sans GB, sans-serif" font-size="11" text-anchor="middle" fill="#6E6E6E">12 月</text>
+<text x="36.0" y="28.8" font-family="Inter" font-weight="700" font-size="12" fill="#111111">Q1</text>
+<text x="221.0" y="28.8" font-family="Inter" font-weight="700" font-size="12" fill="#111111">Q2</text>
+<text x="406.0" y="28.8" font-family="Inter" font-weight="700" font-size="12" fill="#111111">Q3</text>
+<text x="591.0" y="28.8" font-family="Inter" font-weight="700" font-size="12" fill="#111111">Q4</text>
+<rect x="36.0" y="36.0" width="728.0" height="3.6" fill="#111111"/>
+</svg>

@@ -1,0 +1,13 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--page-w); height: var(--page-h); background: #FFFFFF; }
+body { -webkit-font-smoothing: antialiased; font-kerning: normal; }
+.slide { position: relative; width: var(--page-w); height: var(--page-h); overflow: hidden;
+  background: var(--c-bg); color: var(--c-text-1);
+  font-family: var(--f-body); font-weight: var(--fw-body, 400); font-size: var(--s-body); line-height: var(--lh-body, 1.3); }
+.slide > [data-layer] { position: absolute; inset: 0; }
+.slide > [data-layer="bg"] { z-index: 0; }
+.slide > [data-layer="decor"] { z-index: 1; }
+.slide > [data-layer="frame"] { z-index: 2; }
+.slide > [data-layer="content"] { z-index: 3; }
+body[data-variant="stage"] [data-show="handout"] { display: none !important; }
+body[data-variant="handout"] [data-show="stage"] { display: none !important; }
